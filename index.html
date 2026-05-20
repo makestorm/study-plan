@@ -1,0 +1,1818 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>学习计划表</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', sans-serif; background: #f5f5f0; color: #2c2c2a; font-size: 13px; line-height: 1.6; }
+.app { display: flex; height: 100vh; overflow: hidden; }
+
+/* ===== 左侧面板 ===== */
+.sidebar { width: 380px; min-width: 340px; background: #fff; border-right: 0.5px solid rgba(0,0,0,0.1); display: flex; flex-direction: column; overflow: hidden; }
+.sidebar-top { padding: 16px 20px 0; flex-shrink: 0; }
+.logo { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.logo-icon { width: 30px; height: 30px; background: #534AB7; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 15px; flex-shrink: 0; }
+
+.tab-bar { display: flex; border-bottom: 0.5px solid rgba(0,0,0,0.08); overflow-x: auto; }
+.tab-bar::-webkit-scrollbar { height: 0; }
+.tab-btn { flex-shrink: 0; padding: 8px 12px; border: none; background: transparent; font-size: 12px; cursor: pointer; color: #888780; border-bottom: 2px solid transparent; transition: all 0.15s; font-family: inherit; white-space: nowrap; }
+.tab-btn.active { color: #534AB7; border-bottom-color: #534AB7; font-weight: 500; }
+
+.tab-content { flex: 1; overflow-y: auto; padding: 14px 20px; }
+
+/* ===== 通用表单 ===== */
+.form-section { margin-bottom: 12px; }
+.form-label { font-size: 11px; color: #5F5E5A; font-weight: 500; margin-bottom: 5px; display: block; }
+.form-label-hint { font-size: 10px; color: #B4B2A9; font-weight: 400; margin-left: 4px; }
+input[type=text], input[type=number], input[type=date], input[type=time], select, textarea {
+  width: 100%; padding: 7px 10px; border: 0.5px solid rgba(0,0,0,0.18); border-radius: 8px;
+  font-size: 13px; color: #2c2c2a; background: #fff; outline: none; font-family: inherit; transition: border-color 0.15s;
+}
+input:focus, select:focus, textarea:focus { border-color: #534AB7; box-shadow: 0 0 0 2px rgba(83,74,183,0.08); }
+textarea { resize: vertical; min-height: 48px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+
+/* 选择器芯片 */
+.chip-grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+.chip-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+.chip { padding: 6px 4px; border: 0.5px solid rgba(0,0,0,0.12); border-radius: 8px; background: #fff; cursor: pointer; font-size: 11px; text-align: center; transition: all 0.15s; color: #5F5E5A; }
+.chip.selected { background: #EEEDFE; border-color: #534AB7; color: #534AB7; font-weight: 500; }
+.chip:hover:not(.selected) { background: #f5f5f0; }
+.chip.p-high { color: #A32D2D; } .chip.p-high.selected { background: #FCEBEB; border-color: #E24B4A; }
+.chip.p-medium { color: #854F0B; } .chip.p-medium.selected { background: #FAEEDA; border-color: #EF9F27; }
+.chip.p-low { color: #3B6D11; } .chip.p-low.selected { background: #EAF3DE; border-color: #639922; }
+
+/* ===== 按钮 ===== */
+.btn-primary { width: 100%; padding: 9px; background: #534AB7; color: white; border: none; border-radius: 8px; font-size: 13px; font-weight: 500; cursor: pointer; transition: background 0.15s; font-family: inherit; }
+.btn-primary:hover { background: #3C3489; }
+.btn-ghost { padding: 5px 12px; background: transparent; color: #534AB7; border: 0.5px solid #534AB7; border-radius: 6px; font-size: 12px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+.btn-ghost:hover { background: #EEEDFE; }
+.btn-danger-sm { padding: 2px 6px; background: none; border: none; cursor: pointer; color: #B4B2A9; font-size: 13px; border-radius: 4px; line-height: 1; }
+.btn-danger-sm:hover { color: #E24B4A; background: #FCEBEB; }
+
+/* ===== 底部 ===== */
+.sidebar-bottom { padding: 10px 20px 14px; flex-shrink: 0; border-top: 0.5px solid rgba(0,0,0,0.08); display: flex; flex-direction: column; gap: 7px; }
+.btn-sample { width: 100%; padding: 7px; background: transparent; color: #888780; border: 0.5px solid rgba(0,0,0,0.12); border-radius: 8px; font-size: 12px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+.btn-sample:hover { background: #f5f5f0; color: #2c2c2a; }
+.btn-gen { width: 100%; padding: 10px; background: #1D9E75; color: white; border: none; border-radius: 8px; font-size: 13px; font-weight: 500; cursor: pointer; transition: background 0.15s; font-family: inherit; }
+.btn-gen:hover { background: #0F6E56; }
+
+/* ===== 任务卡片 ===== */
+.task-card { background: #fff; border: 0.5px solid rgba(0,0,0,0.1); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
+.tc-header { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; }
+.tc-name { font-size: 13px; font-weight: 500; flex: 1; }
+.tc-tags { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
+.tag { padding: 2px 7px; border-radius: 20px; font-size: 11px; }
+.tag-s { background: #EEEDFE; color: #534AB7; }
+.tag-h { background: #FCEBEB; color: #A32D2D; }
+.tag-m { background: #FAEEDA; color: #854F0B; }
+.tag-l { background: #EAF3DE; color: #3B6D11; }
+.tc-meta { font-size: 11px; color: #888780; margin-top: 3px; }
+.pbar-bg { height: 4px; background: rgba(0,0,0,0.06); border-radius: 4px; overflow: hidden; margin-top: 5px; }
+.pbar-fill { height: 100%; border-radius: 4px; transition: width 0.3s; }
+
+/* ===== 课表设置 ===== */
+.timetable-day { border: 0.5px solid rgba(0,0,0,0.1); border-radius: 10px; overflow: hidden; margin-bottom: 8px; }
+.ttd-header { display: flex; align-items: center; padding: 8px 12px; background: #fafafa; cursor: pointer; user-select: none; gap: 8px; }
+.ttd-header-name { font-size: 12px; font-weight: 500; flex: 1; }
+.ttd-summary { font-size: 11px; color: #888780; }
+.ttd-arrow { font-size: 10px; color: #B4B2A9; transition: transform 0.2s; }
+.ttd-arrow.open { transform: rotate(90deg); }
+.ttd-body { padding: 8px 12px; display: none; border-top: 0.5px solid rgba(0,0,0,0.06); }
+.ttd-body.open { display: block; }
+.class-slot { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; }
+.class-slot input[type=time] { flex: 1; padding: 5px 8px; font-size: 12px; }
+.class-slot input[type=text] { flex: 2; padding: 5px 8px; font-size: 12px; }
+.class-slot-sep { font-size: 11px; color: #B4B2A9; flex-shrink: 0; }
+.add-class-btn { font-size: 11px; color: #534AB7; background: none; border: none; cursor: pointer; padding: 2px 0; font-family: inherit; }
+.add-class-btn:hover { text-decoration: underline; }
+
+/* 学习时段多选 */
+.free-slot-selector { display: flex; flex-direction: column; gap: 5px; }
+.fss-row { display: flex; align-items: center; gap: 8px; background: #f5f5f0; border-radius: 8px; padding: 6px 10px; }
+.fss-check { width: 14px; height: 14px; border-radius: 3px; border: 0.5px solid rgba(0,0,0,0.2); appearance: none; cursor: pointer; background: #fff; flex-shrink: 0; position: relative; }
+.fss-check:checked { background: #534AB7; border-color: #534AB7; }
+.fss-check:checked::after { content: ''; position: absolute; top: 2px; left: 4px; width: 4px; height: 7px; border: 1.5px solid #fff; border-top: none; border-left: none; transform: rotate(45deg); }
+.fss-label { font-size: 12px; flex: 1; }
+.fss-time { font-size: 11px; color: #888780; }
+
+/* ===== 设置区 ===== */
+.settings-card { background: #f5f5f0; border-radius: 10px; padding: 11px 13px; margin-bottom: 10px; }
+.settings-card h3 { font-size: 12px; font-weight: 500; color: #5F5E5A; margin-bottom: 9px; }
+.wd-row { display: flex; gap: 4px; flex-wrap: wrap; }
+.wd-chip { padding: 5px 9px; border: 0.5px solid rgba(0,0,0,0.12); border-radius: 6px; background: #fff; cursor: pointer; font-size: 11px; color: #5F5E5A; transition: all 0.15s; }
+.wd-chip.selected { background: #534AB7; color: #fff; border-color: #534AB7; }
+
+/* ===== 右侧主区域 ===== */
+.main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+.main-header { padding: 13px 22px; background: #fff; border-bottom: 0.5px solid rgba(0,0,0,0.08); display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+.mh-left h2 { font-size: 15px; font-weight: 500; }
+.mh-left p { font-size: 11px; color: #888780; margin-top: 1px; }
+.mh-right { display: flex; gap: 8px; align-items: center; }
+.view-tabs { display: flex; background: #f5f5f0; border-radius: 8px; padding: 3px; gap: 2px; }
+.vt { padding: 4px 11px; border: none; border-radius: 6px; background: transparent; font-size: 12px; cursor: pointer; color: #5F5E5A; transition: all 0.15s; font-family: inherit; }
+.vt.active { background: #fff; color: #2c2c2a; font-weight: 500; box-shadow: 0 0 0 0.5px rgba(0,0,0,0.1); }
+.btn-export { padding: 5px 13px; border: 0.5px solid #1D9E75; border-radius: 6px; background: #fff; font-size: 12px; cursor: pointer; color: #1D9E75; font-family: inherit; transition: all 0.15s; }
+.btn-export:hover { background: #E1F5EE; }
+
+.main-body { flex: 1; overflow: auto; padding: 18px 22px; }
+
+/* ===== 空状态 ===== */
+.empty-s { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; text-align: center; padding: 40px; }
+.empty-s .ei { font-size: 50px; opacity: 0.22; margin-bottom: 16px; }
+.empty-s h3 { font-size: 14px; font-weight: 500; color: #888780; margin-bottom: 8px; }
+.empty-s p { font-size: 12px; color: #B4B2A9; max-width: 280px; line-height: 1.8; }
+
+/* ===== 统计 ===== */
+.stats-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 11px; margin-bottom: 18px; }
+.stat-box { background: #fff; border-radius: 10px; padding: 11px 13px; border: 0.5px solid rgba(0,0,0,0.07); }
+.sb-lbl { font-size: 11px; color: #888780; margin-bottom: 3px; }
+.sb-val { font-size: 21px; font-weight: 500; line-height: 1.2; }
+.sb-sub { font-size: 11px; color: #B4B2A9; margin-top: 2px; }
+
+/* ===== 日程视图 ===== */
+.day-cards { display: flex; flex-direction: column; gap: 12px; }
+.day-card { background: #fff; border-radius: 12px; border: 0.5px solid rgba(0,0,0,0.08); overflow: hidden; }
+.dc-head { padding: 9px 15px; display: flex; align-items: center; justify-content: space-between; border-bottom: 0.5px solid rgba(0,0,0,0.05); }
+.dc-head.wday { background: #EEEDFE; }
+.dc-head.weekend { background: #E1F5EE; }
+.dc-head.noday { background: #f5f5f0; }
+.dc-head.tday { background: #534AB7; }
+.dc-head h3 { font-size: 13px; font-weight: 500; }
+.dc-head.tday h3 { color: #fff; }
+.dc-head.tday .dc-right { color: rgba(255,255,255,0.7); }
+.dc-head.noday h3 { color: #888780; }
+.dc-right { font-size: 11px; color: #7F77DD; }
+.dc-head.weekend .dc-right { color: #1D9E75; }
+.dc-head.noday .dc-right { color: #B4B2A9; }
+.day-items { padding: 6px 0; }
+.day-item { display: flex; padding: 6px 15px; gap: 11px; align-items: flex-start; border-bottom: 0.5px solid rgba(0,0,0,0.04); }
+.day-item:last-child { border-bottom: none; }
+.di-time { font-size: 11px; color: #B4B2A9; width: 52px; flex-shrink: 0; padding-top: 1px; line-height: 1.5; }
+.di-body { flex: 1; }
+.di-name { font-size: 13px; font-weight: 500; }
+.di-detail { font-size: 11px; color: #888780; margin-top: 1px; }
+.di-note { font-size: 11px; color: #B4B2A9; margin-top: 1px; }
+.di-bar { height: 3px; border-radius: 3px; margin-top: 5px; }
+/* 课程项（灰色） */
+.day-item.class-item .di-name { color: #5F5E5A; }
+.day-item.class-item .di-time { color: #D3D1C7; }
+/* 空闲提示行 */
+.free-note { padding: 6px 15px; font-size: 11px; color: #B4B2A9; display: flex; align-items: center; gap: 4px; }
+.holiday-note { padding: 12px 15px; text-align: center; color: #B4B2A9; font-size: 12px; }
+
+/* ===== 任务总览 ===== */
+.ov-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 13px; }
+.ov-card { background: #fff; border-radius: 12px; border: 0.5px solid rgba(0,0,0,0.08); padding: 13px 15px; }
+.ovc-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 9px; }
+.ovc-icon { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; }
+.ovc-info h3 { font-size: 13px; font-weight: 500; }
+.ovc-info p { font-size: 11px; color: #888780; margin-top: 1px; }
+.ovc-pbar-bg { height: 5px; background: rgba(0,0,0,0.06); border-radius: 5px; overflow: hidden; margin: 5px 0; }
+.ovc-pbar-fill { height: 100%; border-radius: 5px; transition: width 0.4s; }
+.ovc-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-top: 8px; }
+.ovc-stat { background: #f5f5f0; border-radius: 7px; padding: 6px 7px; text-align: center; }
+.ovc-stat .n { font-size: 13px; font-weight: 500; }
+.ovc-stat .l { font-size: 10px; color: #888780; margin-top: 1px; }
+
+/* ===== 甘特图 ===== */
+.gantt-wrap { background: #fff; border-radius: 12px; border: 0.5px solid rgba(0,0,0,0.08); overflow: hidden; }
+.gantt-head { display: flex; border-bottom: 0.5px solid rgba(0,0,0,0.08); background: #fafafa; }
+.gantt-nc { width: 155px; flex-shrink: 0; padding: 7px 13px; font-size: 11px; font-weight: 500; color: #5F5E5A; border-right: 0.5px solid rgba(0,0,0,0.06); }
+.gantt-dr { flex: 1; display: flex; overflow: hidden; }
+.gantt-dc { flex: 1; text-align: center; padding: 5px 2px; font-size: 10px; color: #888780; border-right: 0.5px solid rgba(0,0,0,0.04); min-width: 0; line-height: 1.3; }
+.gantt-dc.tc { background: #EEEDFE; color: #534AB7; font-weight: 500; }
+.gantt-dc.hc { background: #fafafa; color: #D3D1C7; }
+.gantt-dc.wec { background: #f0faf5; color: #1D9E75; }
+.gantt-row { display: flex; border-bottom: 0.5px solid rgba(0,0,0,0.05); min-height: 38px; align-items: center; }
+.gantt-row:hover { background: #fafafa; }
+.gantt-rn { width: 155px; flex-shrink: 0; padding: 5px 13px; font-size: 12px; border-right: 0.5px solid rgba(0,0,0,0.06); overflow: hidden; }
+.gantt-rn span { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gantt-rn small { font-size: 10px; color: #B4B2A9; }
+.gantt-cells { flex: 1; display: flex; height: 38px; }
+.gantt-cell { flex: 1; height: 100%; border-right: 0.5px solid rgba(0,0,0,0.04); position: relative; }
+.gantt-cell.hc { background: repeating-linear-gradient(45deg,transparent,transparent 3px,rgba(0,0,0,0.02) 3px,rgba(0,0,0,0.02) 6px); }
+.gantt-cell.wec { background: #f7fdf9; }
+.gantt-block { position: absolute; top: 50%; transform: translateY(-50%); height: 20px; border-radius: 4px; display: flex; align-items: center; padding: 0 5px; font-size: 10px; font-weight: 500; overflow: hidden; white-space: nowrap; left: 2px; right: 2px; }
+
+/* ===== 打卡面板 ===== */
+.checkin-hero { background: linear-gradient(135deg, #534AB7, #7F77DD); border-radius: 12px; padding: 16px; color: #fff; margin-bottom: 14px; text-align: center; }
+.ch-streak { font-size: 44px; font-weight: 700; line-height: 1; }
+.ch-streak-label { font-size: 12px; opacity: 0.8; margin-top: 3px; }
+.ch-streak-sub { font-size: 11px; opacity: 0.7; margin-top: 8px; }
+.checkin-btn { width: 100%; padding: 13px; background: #fff; color: #534AB7; border: none; border-radius: 10px; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.2s; font-family: inherit; margin-bottom: 14px; box-shadow: 0 2px 8px rgba(83,74,183,0.15); }
+.checkin-btn:hover { transform: translateY(-1px); box-shadow: 0 4px 14px rgba(83,74,183,0.25); }
+.checkin-btn.checked { background: #1D9E75; color: #fff; box-shadow: 0 2px 8px rgba(29,158,117,0.2); cursor: default; }
+.checkin-btn.checked:hover { transform: none; box-shadow: 0 2px 8px rgba(29,158,117,0.2); }
+.ch-divider { font-size: 11px; color: #888780; text-align: center; margin: 12px 0 8px; }
+.checkin-cal-wrap { background: #fff; border-radius: 12px; border: 0.5px solid rgba(0,0,0,0.08); overflow: hidden; margin-bottom: 14px; }
+.cal-head { display: flex; align-items: center; padding: 10px 13px; border-bottom: 0.5px solid rgba(0,0,0,0.05); }
+.cal-title { font-size: 13px; font-weight: 500; flex: 1; }
+.cal-nav { background: none; border: none; cursor: pointer; font-size: 14px; padding: 2px 7px; color: #534AB7; border-radius: 6px; font-family: inherit; }
+.cal-nav:hover { background: #EEEDFE; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); padding: 8px 10px; gap: 3px; }
+.cal-dow { text-align: center; font-size: 10px; color: #B4B2A9; font-weight: 500; padding: 2px 0 6px; }
+.cal-day { text-align: center; padding: 4px 0; font-size: 12px; border-radius: 8px; cursor: default; color: #2c2c2a; }
+.cal-day.empty { color: transparent; }
+.cal-day.today { background: #EEEDFE; color: #534AB7; font-weight: 600; }
+.cal-day.checked { background: #1D9E75; color: #fff; }
+.cal-day.missed { background: #FCEBEB; color: #E24B4A; text-decoration: line-through; opacity: 0.7; }
+.cal-day.planned { color: #534AB7; font-weight: 500; }
+.cal-day.future { color: #D3D1C7; }
+.checkin-log { background: #fff; border-radius: 12px; border: 0.5px solid rgba(0,0,0,0.08); padding: 12px 14px; }
+.checkin-log h4 { font-size: 12px; font-weight: 500; color: #5F5E5A; margin-bottom: 9px; }
+.cl-item { display: flex; align-items: center; gap: 9px; padding: 6px 0; border-bottom: 0.5px solid rgba(0,0,0,0.04); }
+.cl-item:last-child { border-bottom: none; }
+.cl-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.cl-date { font-size: 12px; flex: 1; }
+.cl-time { font-size: 11px; color: #888780; }
+.cl-amount { font-size: 11px; color: #5F5E5A; }
+
+/* ===== 今日视图 ===== */
+.today-summary { display: grid; grid-template-columns: repeat(3, 1fr); gap: 11px; margin-bottom: 16px; }
+.ts-card { background: #fff; border-radius: 12px; border: 0.5px solid rgba(0,0,0,0.08); padding: 13px; text-align: center; }
+.ts-icon { font-size: 24px; margin-bottom: 6px; }
+.ts-n { font-size: 22px; font-weight: 600; }
+.ts-l { font-size: 11px; color: #888780; margin-top: 3px; }
+.today-plan-list { display: flex; flex-direction: column; gap: 10px; }
+.tp-item { background: #fff; border-radius: 12px; border: 0.5px solid rgba(0,0,0,0.08); padding: 13px 15px; display: flex; align-items: center; gap: 12px; cursor: pointer; transition: all 0.15s; }
+.tp-item:hover { border-color: #534AB7; box-shadow: 0 2px 8px rgba(83,74,183,0.08); }
+.tp-check { width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(0,0,0,0.15); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; transition: all 0.2s; }
+.tp-check.done { background: #1D9E75; border-color: #1D9E75; color: #fff; }
+.tp-icon { font-size: 20px; flex-shrink: 0; }
+.tp-info { flex: 1; }
+.tp-name { font-size: 13px; font-weight: 500; }
+.tp-meta { font-size: 11px; color: #888780; margin-top: 2px; }
+.tp-badge { font-size: 11px; padding: 2px 8px; border-radius: 20px; white-space: nowrap; }
+.tp-badge.done { background: #E1F5EE; color: #1D9E75; }
+.tp-badge.pending { background: #EEEDFE; color: #534AB7; }
+.today-tip { background: #FAEEDA; border-radius: 10px; padding: 11px 14px; font-size: 12px; color: #854F0B; display: flex; align-items: flex-start; gap: 8px; margin-top: 12px; }
+
+/* ===== 图片识别导入 ===== */
+.ocr-section { margin-bottom: 14px; }
+.ocr-upload-area { border: 2px dashed rgba(83,74,183,0.3); border-radius: 12px; padding: 22px; text-align: center; cursor: pointer; transition: all 0.2s; background: #FAFAFF; position: relative; }
+.ocr-upload-area:hover { border-color: #534AB7; background: #EEEDFE; }
+.ocr-upload-area.dragover { border-color: #534AB7; background: #EEEDFE; }
+.ocr-upload-icon { font-size: 32px; margin-bottom: 8px; opacity: 0.6; }
+.ocr-upload-text { font-size: 13px; color: #534AB7; font-weight: 500; }
+.ocr-upload-sub { font-size: 11px; color: #B4B2A9; margin-top: 4px; }
+.ocr-upload-input { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; filter: alpha(opacity=0); cursor: pointer; font-size: 0; z-index: 2; }
+.ocr-preview { position: relative; margin-top: 10px; border-radius: 10px; overflow: hidden; border: 0.5px solid rgba(0,0,0,0.1); }
+.ocr-preview img { width: 100%; display: block; max-height: 200px; object-fit: contain; background: #f5f5f0; }
+.ocr-preview-loading { position: absolute; inset: 0; background: rgba(255,255,255,0.9); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; z-index: 10; }
+.ocr-preview-loading .spinner { width: 28px; height: 28px; border: 3px solid #EEEDFE; border-top-color: #534AB7; border-radius: 50%; animation: spin 0.8s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.ocr-status { font-size: 11px; color: #888780; margin-top: 6px; text-align: center; }
+.ocr-result { background: #f5f5f0; border-radius: 8px; padding: 10px 12px; margin-top: 10px; font-size: 11px; color: #5F5E5A; max-height: 120px; overflow-y: auto; white-space: pre-wrap; border: 0.5px solid rgba(0,0,0,0.06); }
+.ocr-actions { display: flex; gap: 6px; margin-top: 8px; }
+.ocr-actions .btn-ghost { flex: 1; font-size: 11px; padding: 5px 8px; }
+.ocr-day-result { background: #fff; border-radius: 8px; border: 0.5px solid rgba(0,0,0,0.08); padding: 10px 12px; margin-bottom: 6px; }
+.odr-header { font-size: 12px; font-weight: 500; margin-bottom: 5px; display: flex; align-items: center; gap: 6px; }
+.odr-day-tag { padding: 2px 8px; border-radius: 20px; font-size: 11px; }
+.odr-slots { display: flex; flex-direction: column; gap: 4px; }
+.odr-slot { display: flex; align-items: center; gap: 6px; font-size: 11px; background: #f5f5f0; border-radius: 6px; padding: 4px 8px; }
+.odr-slot-time { color: #534AB7; font-weight: 500; font-size: 12px; }
+.odr-slot-name { color: #5F5E5A; flex: 1; }
+.odr-ok { color: #1D9E75; font-size: 11px; }
+.ocr-empty { text-align: center; padding: 12px; color: #B4B2A9; font-size: 12px; }
+
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.12); border-radius: 4px; }
+
+/* Toast 提示 */
+.toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(100px); background: rgba(0,0,0,0.8); color: #fff; padding: 10px 18px; border-radius: 20px; font-size: 13px; opacity: 0; transition: all 0.3s; pointer-events: none; z-index: 1000; }
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- ===== 左侧面板 ===== -->
+<div class="sidebar">
+  <div class="sidebar-top">
+    <div class="logo">
+      <div class="logo-icon">📚</div>
+      <div>
+        <div style="font-size:14px;font-weight:500">学习计划助手</div>
+        <div style="font-size:11px;color:#888780">课表感知 · 自动分配空闲时段</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab-btn active" id="tabBtnAdd" onclick="switchTab('add')">添加任务</button>
+    <button class="tab-btn" id="tabBtnList" onclick="switchTab('list')">我的任务<span id="taskBadge"></span></button>
+    <button class="tab-btn" id="tabBtnTimetable" onclick="switchTab('timetable')">课表</button>
+    <button class="tab-btn" id="tabBtnCheckin" onclick="switchTab('checkin')">打卡</button>
+    <button class="tab-btn" id="tabBtnSettings" onclick="switchTab('settings')">设置</button>
+  </div>
+
+  <!-- ===== 添加任务 ===== -->
+  <div class="tab-content" id="panelAdd">
+    <div class="form-section">
+      <label class="form-label">任务名称</label>
+      <input type="text" id="iName" placeholder="例：读完《深度学习》第1-5章" />
+    </div>
+    <div class="form-section">
+      <label class="form-label">学科类型</label>
+      <div class="chip-grid-4" id="subjectGrid">
+        <div class="chip selected" data-v="tech" onclick="pickSubject(this)">💻 技术</div>
+        <div class="chip" data-v="lang" onclick="pickSubject(this)">🗣 语言</div>
+        <div class="chip" data-v="math" onclick="pickSubject(this)">📐 数学</div>
+        <div class="chip" data-v="biz" onclick="pickSubject(this)">📊 商业</div>
+        <div class="chip" data-v="art" onclick="pickSubject(this)">🎨 艺术</div>
+        <div class="chip" data-v="sci" onclick="pickSubject(this)">🔬 科学</div>
+        <div class="chip" data-v="hist" onclick="pickSubject(this)">📜 人文</div>
+        <div class="chip" data-v="other" onclick="pickSubject(this)">📚 其他</div>
+      </div>
+    </div>
+    <div class="form-section">
+      <label class="form-label">计量方式</label>
+      <div class="chip-grid-4">
+        <div class="chip selected" data-v="page" onclick="pickUnit(this)">页数</div>
+        <div class="chip" data-v="chapter" onclick="pickUnit(this)">章节</div>
+        <div class="chip" data-v="hour" onclick="pickUnit(this)">小时</div>
+        <div class="chip" data-v="video" onclick="pickUnit(this)">视频数</div>
+      </div>
+    </div>
+    <div class="form-row" style="margin-bottom:12px">
+      <div class="form-section" style="margin-bottom:0">
+        <label class="form-label" id="totalLabel">总页数</label>
+        <input type="number" id="iTotal" min="1" value="200" />
+      </div>
+      <div class="form-section" style="margin-bottom:0">
+        <label class="form-label" id="startLabel">起始进度</label>
+        <input type="number" id="iStart" min="0" value="0" />
+      </div>
+    </div>
+    <div class="form-row">
+      <div class="form-section">
+        <label class="form-label">开始日期</label>
+        <input type="date" id="iFrom" />
+      </div>
+      <div class="form-section">
+        <label class="form-label">截止日期</label>
+        <input type="date" id="iTo" />
+      </div>
+    </div>
+    <div class="form-section">
+      <label class="form-label">优先级</label>
+      <div class="chip-grid-3">
+        <div class="chip p-high" data-v="high" onclick="pickPriority(this)">高优先</div>
+        <div class="chip p-medium selected" data-v="medium" onclick="pickPriority(this)">中优先</div>
+        <div class="chip p-low" data-v="low" onclick="pickPriority(this)">低优先</div>
+      </div>
+    </div>
+    <div class="form-section">
+      <label class="form-label">备注</label>
+      <textarea id="iNote" placeholder="学习目标、参考资料等（可选）" rows="2"></textarea>
+    </div>
+    <button class="btn-primary" onclick="addTask()">添加学习任务</button>
+  </div>
+
+  <!-- ===== 任务列表 ===== -->
+  <div class="tab-content" id="panelList" style="display:none">
+    <div id="taskListEl"></div>
+  </div>
+
+  <!-- ===== 课表设置 ===== -->
+  <div class="tab-content" id="panelTimetable" style="display:none">
+    <div style="font-size:12px;color:#5F5E5A;margin-bottom:10px;line-height:1.7;background:#EEEDFE;border-radius:8px;padding:8px 11px">
+      在这里录入每周固定上课时间。排课时系统会<strong>自动跳过上课时段</strong>，在课前/课后安排学习。<br>
+      <span style="color:#888780">周末不受课表约束，使用全天空闲。</span>
+    </div>
+
+    <!-- 图片识别导入 -->
+    <div class="ocr-section">
+      <div style="font-size:12px;font-weight:500;color:#534AB7;margin-bottom:7px;display:flex;align-items:center;gap:5px">
+        <span>📷</span> 一键识别导入课表
+      </div>
+      <div class="ocr-upload-area" id="ocrUploadArea">
+        <input type="file" accept="image/*" class="ocr-upload-input" id="ocrInput" onchange="handleOcrFile(this)" />
+        <div class="ocr-upload-icon">🖼️</div>
+        <div class="ocr-upload-text">点击上传课表图片</div>
+        <div class="ocr-upload-sub">支持拍照或相册图片，自动识别上课时间</div>
+      </div>
+      <div id="ocrPreviewArea"></div>
+      <div id="ocrResultArea"></div>
+    </div>
+
+    <div style="font-size:11px;color:#B4B2A9;margin:8px 0;text-align:center">— 或手动录入 —</div>
+
+    <div id="timetableContainer"></div>
+    <div style="margin-top:10px">
+      <button class="btn-ghost" onclick="clearTimetable()">清空课表</button>
+      <button class="btn-ghost" style="margin-left:8px" onclick="loadSampleTimetable()">载入示例课表</button>
+    </div>
+  </div>
+
+  <!-- ===== 打卡 ===== -->
+  <div class="tab-content" id="panelCheckin" style="display:none">
+    <div id="checkinPanel"></div>
+  </div>
+
+  <!-- ===== 设置 ===== -->
+  <div class="tab-content" id="panelSettings" style="display:none">
+    <div class="settings-card">
+      <h3>学习时间偏好</h3>
+      <div class="form-row">
+        <div class="form-section">
+          <label class="form-label">日最大学习时长（小时）</label>
+          <input type="number" id="sDailyMax" min="0.5" max="12" step="0.5" value="4" />
+        </div>
+        <div class="form-section">
+          <label class="form-label">单次专注时长（小时）</label>
+          <input type="number" id="sFocusLen" min="0.5" max="4" step="0.5" value="1.5" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-section">
+          <label class="form-label">休息间隔（分钟）</label>
+          <input type="number" id="sBreak" min="5" max="30" step="5" value="15" />
+        </div>
+        <div class="form-section">
+          <label class="form-label">课间最短可用（分钟）</label>
+          <input type="number" id="sMinFree" min="15" max="60" step="5" value="30" title="短于此时长的课间空档不排学习" />
+        </div>
+      </div>
+    </div>
+    <div class="settings-card">
+      <h3>学习日 &amp; 系数</h3>
+      <div class="form-section">
+        <label class="form-label">哪些天学习</label>
+        <div class="wd-row">
+          <div class="wd-chip selected" data-d="1" onclick="toggleWd(this)">周一</div>
+          <div class="wd-chip selected" data-d="2" onclick="toggleWd(this)">周二</div>
+          <div class="wd-chip selected" data-d="3" onclick="toggleWd(this)">周三</div>
+          <div class="wd-chip selected" data-d="4" onclick="toggleWd(this)">周四</div>
+          <div class="wd-chip selected" data-d="5" onclick="toggleWd(this)">周五</div>
+          <div class="wd-chip" data-d="6" onclick="toggleWd(this)">周六</div>
+          <div class="wd-chip" data-d="0" onclick="toggleWd(this)">周日</div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-section">
+          <label class="form-label">工作日系数</label>
+          <select id="sWdFactor">
+            <option value="1">100%</option>
+            <option value="0.75">75% 较忙</option>
+            <option value="0.5">50% 很忙</option>
+          </select>
+        </div>
+        <div class="form-section">
+          <label class="form-label">周末系数</label>
+          <select id="sWeFactor">
+            <option value="1">100%</option>
+            <option value="1.5">150% 加强</option>
+            <option value="0.5">50% 轻松</option>
+          </select>
+        </div>
+      </div>
+    </div>
+    <div class="settings-card">
+      <h3>计划日期范围</h3>
+      <div class="form-row">
+        <div class="form-section">
+          <label class="form-label">开始</label>
+          <input type="date" id="sPlanFrom" />
+        </div>
+        <div class="form-section">
+          <label class="form-label">结束</label>
+          <input type="date" id="sPlanTo" />
+        </div>
+      </div>
+    </div>
+    <div class="settings-card">
+      <h3>每日学习时间偏好 <span style="font-size:10px;color:#B4B2A9;font-weight:400">（空闲时段内优先安排以下时段）</span></h3>
+      <div style="font-size:11px;color:#888780;margin-bottom:8px">勾选你偏好的学习时段，系统优先在这些时间安排学习任务</div>
+      <div id="prefSlotContainer">
+        <div class="fss-row"><input type="checkbox" class="fss-check" id="ps0" value="early" checked><label for="ps0" class="fss-label">早晨</label><span class="fss-time">06:00–08:00</span></div>
+        <div class="fss-row"><input type="checkbox" class="fss-check" id="ps1" value="morning" checked><label for="ps1" class="fss-label">上午</label><span class="fss-time">08:00–12:00</span></div>
+        <div class="fss-row"><input type="checkbox" class="fss-check" id="ps2" value="noon"><label for="ps2" class="fss-label">午间</label><span class="fss-time">12:00–14:00</span></div>
+        <div class="fss-row"><input type="checkbox" class="fss-check" id="ps3" value="afternoon" checked><label for="ps3" class="fss-label">下午</label><span class="fss-time">14:00–18:00</span></div>
+        <div class="fss-row"><input type="checkbox" class="fss-check" id="ps4" value="evening" checked><label for="ps4" class="fss-label">晚上</label><span class="fss-time">18:00–22:00</span></div>
+        <div class="fss-row"><input type="checkbox" class="fss-check" id="ps5" value="night"><label for="ps5" class="fss-label">深夜</label><span class="fss-time">22:00–24:00</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sidebar-bottom">
+    <button class="btn-sample" onclick="loadSample()">载入示例数据快速体验</button>
+    <button class="btn-gen" onclick="generate()">生成学习计划表</button>
+  </div>
+</div>
+
+<!-- ===== 右侧 ===== -->
+<div class="main">
+  <div class="main-header">
+    <div class="mh-left">
+      <h2 id="planTitle">📌 今日学习</h2>
+      <p id="planSubtitle" class="today-status">加载中...</p>
+    </div>
+    <div class="mh-right">
+      <div class="view-tabs">
+        <button class="vt active" id="vToday" onclick="switchView('today')">今日</button>
+        <button class="vt" id="vDay" onclick="switchView('day')">日程</button>
+        <button class="vt" id="vOverview" onclick="switchView('overview')">任务总览</button>
+        <button class="vt" id="vGantt" onclick="switchView('gantt')">甘特图</button>
+      </div>
+      <button class="btn-export" onclick="exportPlan()">导出</button>
+    </div>
+  </div>
+  <div class="main-body" id="mainBody">
+    <div class="empty-s">
+      <div class="ei">📖</div>
+      <h3>还没有学习计划</h3>
+      <p>在左侧添加学习任务、录入课表，系统会自动避开上课时间，在空闲时段安排学习</p>
+    </div>
+  </div>
+</div>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<!-- Tesseract.js for OCR - 使用多个CDN备选 -->
+<script>
+(function() {
+  function loadScript(src, onSuccess, onFail) {
+    var s = document.createElement('script');
+    s.src = src;
+    s.onload = onSuccess;
+    s.onerror = onFail;
+    document.head.appendChild(s);
+  }
+  // 尝试 jsdelivr
+  loadScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js', function(){}, function() {
+    // 尝试 unpkg
+    loadScript('https://unpkg.com/tesseract.js@5/dist/tesseract.min.js', function(){}, function() {
+      console.warn('Tesseract.js CDN failed, OCR will not be available');
+    });
+  });
+})();
+</script>
+<script>
+// ============================================================
+// 全局状态
+// ============================================================
+let tasks = [];
+let plan  = null;
+let currentView = 'today';
+let studyDays = new Set([1,2,3,4,5]);
+let selectedSubject  = 'tech';
+let selectedUnit     = 'page';
+let selectedPriority = 'medium';
+// 打卡数据: { '2026-05-20': { checked: true, time: '14:32', notes: '', actualMins: 120 }, ... }
+let checkinData = JSON.parse(localStorage.getItem('studyCheckins') || '{}');
+// 今日实际学习分钟数（手动记录）
+let todayActualMins = parseInt(localStorage.getItem('todayActualMins') || '0');
+
+// 课表: { 1: [{start:'08:00',end:'09:40',name:'高等数学'}, ...], 2: [...], ... }
+// key = JS getDay() 0-6
+let timetable = { 0:[], 1:[], 2:[], 3:[], 4:[], 5:[], 6:[] };
+
+const DAY_NAMES  = ['周日','周一','周二','周三','周四','周五','周六'];
+const DAY_NAMES_SHORT = ['日','一','二','三','四','五','六'];
+const SUBJECT_LABELS = { tech:'技术', lang:'语言', math:'数学', biz:'商业', art:'艺术', sci:'科学', hist:'人文', other:'其他' };
+const SUBJECT_ICONS  = { tech:'💻', lang:'🗣', math:'📐', biz:'📊', art:'🎨', sci:'🔬', hist:'📜', other:'📚' };
+const SUBJECT_COLORS = { tech:'#534AB7', lang:'#185FA5', math:'#854F0B', biz:'#0F6E56', art:'#993556', sci:'#185FA5', hist:'#5F5E5A', other:'#534AB7' };
+const SUBJECT_LIGHT  = { tech:'#EEEDFE', lang:'#E6F1FB', math:'#FAEEDA', biz:'#E1F5EE', art:'#FBEAF0', sci:'#E6F1FB', hist:'#f5f5f0', other:'#EEEDFE' };
+const UNIT_LABELS    = { page:'页', chapter:'章', hour:'小时', video:'个视频' };
+const UNIT_TOTALLBL  = { page:'总页数', chapter:'总章节数', hour:'总小时数', video:'视频总数' };
+const UNIT_STARTLBL  = { page:'起始页', chapter:'起始章', hour:'已学时长', video:'已看数量' };
+const PREF_SLOTS = [
+  { id:'early',     start: 6*60,  end: 8*60  },
+  { id:'morning',   start: 8*60,  end:12*60  },
+  { id:'noon',      start:12*60,  end:14*60  },
+  { id:'afternoon', start:14*60,  end:18*60  },
+  { id:'evening',   start:18*60,  end:22*60  },
+  { id:'night',     start:22*60,  end:24*60  },
+];
+
+// ============================================================
+// 初始化
+// ============================================================
+(function init() {
+  const today = new Date();
+  const f = d => d.toISOString().split('T')[0];
+  const nm = new Date(today); nm.setDate(today.getDate()+30);
+  document.getElementById('iFrom').value = f(today);
+  document.getElementById('iTo').value   = f(nm);
+  document.getElementById('sPlanFrom').value = f(today);
+  document.getElementById('sPlanTo').value   = f(nm);
+  renderTimetable();
+  // 初始化今日视图
+  renderToday();
+  // 更新主标题的今日状态
+  updateTodayHeader();
+})();
+
+function updateTodayHeader() {
+  const today = getToday();
+  const todayInfo = checkinData[today] || null;
+  const streak = getStreak();
+  const actualMins = todayActualMins || 0;
+  const dow = new Date().getDay();
+  const dayName = ['周日','周一','周二','周三','周四','周五','周六'][dow];
+  const month = new Date().getMonth() + 1;
+  const day = new Date().getDate();
+  document.getElementById('planTitle').textContent = `📌 ${month}月${day}日 ${dayName}`;
+  if (todayInfo) {
+    document.getElementById('planSubtitle').textContent = `已打卡 · ${todayInfo.time} · ${actualMins}分钟 · 连续${streak}天 🔥`;
+  } else {
+    document.getElementById('planSubtitle').textContent = `待打卡 · 实际 ${actualMins} 分钟 · 连续${streak}天 🔥`;
+  }
+}
+
+// ============================================================
+// Tab 切换
+// ============================================================
+function switchTab(t) {
+  ['add','list','timetable','checkin','settings'].forEach(k => {
+    const bn = 'tabBtn'+k[0].toUpperCase()+k.slice(1);
+    const pn = 'panel'+k[0].toUpperCase()+k.slice(1);
+    const btnEl = document.getElementById(bn);
+    const panelEl = document.getElementById(pn);
+    if (btnEl) btnEl.classList.toggle('active', k===t);
+    if (panelEl) panelEl.style.display = k===t ? '' : 'none';
+  });
+  if (t === 'checkin') renderCheckinPanel();
+}
+
+// ============================================================
+// 选择器
+// ============================================================
+function pickSubject(el) {
+  document.querySelectorAll('#subjectGrid .chip').forEach(e => e.classList.remove('selected'));
+  el.classList.add('selected'); selectedSubject = el.dataset.v;
+}
+function pickUnit(el) {
+  el.closest('.chip-grid-4').querySelectorAll('.chip').forEach(e => e.classList.remove('selected'));
+  el.classList.add('selected'); selectedUnit = el.dataset.v;
+  document.getElementById('totalLabel').textContent = UNIT_TOTALLBL[selectedUnit];
+  document.getElementById('startLabel').textContent = UNIT_STARTLBL[selectedUnit];
+}
+function pickPriority(el) {
+  el.closest('.chip-grid-3').querySelectorAll('.chip').forEach(e => e.classList.remove('selected'));
+  el.classList.add('selected'); selectedPriority = el.dataset.v;
+}
+function toggleWd(el) {
+  const d = parseInt(el.dataset.d);
+  if (studyDays.has(d)) { studyDays.delete(d); el.classList.remove('selected'); }
+  else { studyDays.add(d); el.classList.add('selected'); }
+}
+
+// ============================================================
+// 课表管理
+// ============================================================
+function renderTimetable() {
+  const days = [1,2,3,4,5,6,0]; // 周一到周日
+  const container = document.getElementById('timetableContainer');
+  container.innerHTML = days.map(d => {
+    const classes = timetable[d] || [];
+    const summary = classes.length ? classes.length + ' 节课' : '暂无课程';
+    return `<div class="timetable-day" id="ttd${d}">
+      <div class="ttd-header" onclick="toggleTtd(${d})">
+        <span class="ttd-header-name">${DAY_NAMES[d]}</span>
+        <span class="ttd-summary" id="ttdSum${d}">${summary}</span>
+        <span class="ttd-arrow" id="ttdArr${d}">▶</span>
+      </div>
+      <div class="ttd-body" id="ttdBody${d}">
+        <div id="ttdSlots${d}">
+          ${classes.map((c,i) => classSlotHtml(d, i, c)).join('')}
+        </div>
+        <button class="add-class-btn" onclick="addClass(${d})">+ 添加课程</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function classSlotHtml(day, idx, c) {
+  return `<div class="class-slot" id="cs${day}_${idx}">
+    <input type="time" value="${c.start||''}" onchange="updateClass(${day},${idx},'start',this.value)" style="width:80px;flex:unset" />
+    <span class="class-slot-sep">–</span>
+    <input type="time" value="${c.end||''}" onchange="updateClass(${day},${idx},'end',this.value)" style="width:80px;flex:unset" />
+    <input type="text" value="${c.name||''}" placeholder="课程名称（可选）" onchange="updateClass(${day},${idx},'name',this.value)" style="flex:1;min-width:0" />
+    <button class="btn-danger-sm" onclick="delClass(${day},${idx})">×</button>
+  </div>`;
+}
+
+function toggleTtd(d) {
+  const body = document.getElementById('ttdBody'+d);
+  const arr  = document.getElementById('ttdArr'+d);
+  const open = body.classList.toggle('open');
+  arr.classList.toggle('open', open);
+}
+
+function addClass(day) {
+  if (!timetable[day]) timetable[day] = [];
+  timetable[day].push({start:'',end:'',name:''});
+  refreshTtdSlots(day);
+}
+function delClass(day, idx) {
+  timetable[day].splice(idx, 1);
+  refreshTtdSlots(day);
+}
+function updateClass(day, idx, field, val) {
+  if (!timetable[day][idx]) return;
+  timetable[day][idx][field] = val;
+  updateTtdSummary(day);
+}
+function refreshTtdSlots(day) {
+  const container = document.getElementById('ttdSlots'+day);
+  container.innerHTML = (timetable[day]||[]).map((c,i) => classSlotHtml(day, i, c)).join('');
+  updateTtdSummary(day);
+}
+function updateTtdSummary(day) {
+  const valid = (timetable[day]||[]).filter(c => c.start && c.end);
+  document.getElementById('ttdSum'+day).textContent = valid.length ? valid.length+' 节课' : '暂无课程';
+}
+function clearTimetable() {
+  timetable = {0:[],1:[],2:[],3:[],4:[],5:[],6:[]};
+  renderTimetable();
+  toast('课表已清空');
+}
+function loadSampleTimetable() {
+  timetable = {
+    0:[], 6:[],
+    1:[{start:'08:00',end:'09:40',name:'高等数学'},{start:'10:00',end:'11:40',name:'大学英语'},{start:'14:00',end:'15:40',name:'线性代数'}],
+    2:[{start:'08:00',end:'09:40',name:'概率论'},{start:'14:00',end:'15:40',name:'数据结构'}],
+    3:[{start:'08:00',end:'09:40',name:'高等数学'},{start:'10:00',end:'11:40',name:'操作系统'},{start:'19:00',end:'21:00',name:'晚自习'}],
+    4:[{start:'10:00',end:'11:40',name:'计算机网络'},{start:'14:00',end:'15:40',name:'数据库原理'}],
+    5:[{start:'08:00',end:'09:40',name:'大学英语'},{start:'10:00',end:'11:40',name:'软件工程'}],
+  };
+  renderTimetable();
+  // 打开周一
+  toggleTtd(1);
+  toast('示例课表已载入');
+}
+
+// ============================================================
+// 图片识别 OCR 导入课表
+// ============================================================
+let ocrWorker = null;
+let parsedSchedule = null; // { 1: [{start:'08:00',end:'09:40',name:'高等数学'}, ...], ... }
+
+// 文件上传处理
+function handleOcrFile(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    showOcrPreview(e.target.result, file.name);
+    runOcr(e.target.result);
+  };
+  reader.readAsDataURL(file);
+}
+
+// 显示图片预览 + 加载状态
+function showOcrPreview(dataUrl, fileName) {
+  const area = document.getElementById('ocrPreviewArea');
+  area.innerHTML = `
+    <div class="ocr-preview" id="ocrPreview">
+      <img src="${dataUrl}" alt="课表图片预览" />
+      <div class="ocr-preview-loading" id="ocrLoading">
+        <div class="spinner"></div>
+        <div style="font-size:12px;color:#534AB7;font-weight:500">AI 识别中...</div>
+        <div style="font-size:11px;color:#888780" id="ocrProgress">正在加载 OCR 模型</div>
+      </div>
+    </div>`;
+  document.getElementById('ocrResultArea').innerHTML = '';
+}
+
+// 运行 OCR
+async function runOcr(dataUrl) {
+  // 检查 Tesseract.js 是否加载成功
+  if (typeof Tesseract === 'undefined') {
+    const loading = document.getElementById('ocrLoading');
+    if (loading) loading.style.display = 'none';
+    document.getElementById('ocrResultArea').innerHTML = `
+      <div class="ocr-status" style="color:#E24B4A;padding:10px">
+        ⚠️ OCR 引擎加载失败，请检查网络后重试<br>
+        <button class="btn-ghost" style="margin-top:8px" onclick="discardOcr()">关闭</button>
+      </div>`;
+    toast('OCR 加载失败，请重试');
+    return;
+  }
+  try {
+    const progressEl = document.getElementById('ocrProgress');
+    const worker = await Tesseract.createWorker('eng+chi', 1, {
+      logger: m => {
+        if (m.status === 'recognizing text') {
+          const pct = Math.round(m.progress * 100);
+          if (progressEl) progressEl.textContent = `识别进度 ${pct}%`;
+        } else if (progressEl) {
+          progressEl.textContent = {
+            'loading tesseract core': '加载识别引擎...',
+            'initializing tesseract': '初始化中...',
+            'loading language traineddata': '加载语言数据...',
+            'initializing api': '准备识别...',
+            'recognizing text': '识别中...',
+          }[m.status] || m.status;
+        }
+      }
+    });
+
+    const { data: { text } } = await worker.recognize(dataUrl);
+    await worker.terminate();
+
+    // 隐藏加载
+    const loading = document.getElementById('ocrLoading');
+    if (loading) loading.style.display = 'none';
+
+    // 解析识别结果
+    parsedSchedule = parseScheduleText(text);
+
+    if (parsedSchedule && Object.keys(parsedSchedule).some(k => parsedSchedule[k].length > 0)) {
+      renderOcrResult(parsedSchedule);
+      toast('识别成功！请确认后一键导入');
+    } else {
+      renderOcrRawText(text);
+      toast('未能识别到课表，请手动录入');
+    }
+  } catch(err) {
+    console.error('OCR Error:', err);
+    const loading = document.getElementById('ocrLoading');
+    if (loading) loading.style.display = 'none';
+    document.getElementById('ocrResultArea').innerHTML = `
+      <div class="ocr-status" style="color:#E24B4A;padding:10px">
+        ⚠️ 识别出错：${(err.message || '未知错误').slice(0, 50)}
+        <div style="margin-top:6px">
+          <button class="btn-ghost" onclick="discardOcr()">重新识别</button>
+          <button class="btn-ghost" style="margin-left:6px" onclick="switchTab('timetable')">手动录入</button>
+        </div>
+      </div>`;
+    toast('识别失败，请重试或手动录入');
+  }
+}
+
+// 解析课表文字
+function parseScheduleText(text) {
+  // 提取时间：HH:MM 或 HH:MM-HH:MM 或 HH:MM～HH:MM 等
+  const timePattern = /(\d{1,2})[:：](\d{2})\s*[-~–—]\s*(\d{1,2})[:：](\d{2})/g;
+  // 提取星期：周一/周一/星期1/周一至周五 等
+  const dayPatterns = [
+    /(?:周|星期)[一二三四五六日天](?:一|二|三|四|五|六|日|天)?/g,
+    /(?:周一|周二|周三|周四|周五|周六|周日|周一至周五|周一至周六)/g,
+  ];
+
+  const result = { 1:[], 2:[], 3:[], 4:[], 5:[], 6:[], 0:[] };
+  const dayMap = { '一':1,'二':2,'三':3,'四':4,'五':5,'六':6,'日':0,'天':0 };
+
+  // 尝试分行解析
+  const lines = text.split('\n').map(l => l.trim()).filter(l => l.length > 3);
+
+  for (const line of lines) {
+    // 匹配时间范围
+    const matches = [...line.matchAll(/(\d{1,2})[:：](\d{2})\s*[-~–—]\s*(\d{1,2})[:：](\d{2})/g)];
+    if (!matches.length) continue;
+
+    // 提取课程名称（去掉时间后的内容）
+    let name = line
+      .replace(/\d{1,2}[:：]\d{2}\s*[-~–—]\s*\d{1,2}[:：]\d{2}/g, '')
+      .replace(/[一二三四五六日天周][一二三四五六日天周至]*[至-]*[一二三四五六日天周]*/g, '')
+      .replace(/上午|下午|晚上|中午|早上/g, '')
+      .trim();
+    if (!name) name = '课程';
+    // 截取前10字
+    if (name.length > 10) name = name.slice(0, 10);
+
+    // 匹配星期
+    const dayMatches = [...line.matchAll(/[周星期]([一二三四五六日天])/g)];
+    // 匹配"周一至周五"这种范围
+    const rangeMatch = line.match(/[周星期]([一二三四五六日天])(?:至|到|[-~–—])([一二三四五六日天])/);
+
+    const times = matches.map(m => ({
+      start: `${m[1].padStart(2,'0')}:${m[2]}`,
+      end: `${m[3].padStart(2,'0')}:${m[4]}`,
+      name
+    }));
+
+    if (rangeMatch) {
+      // 范围：周一至周五
+      const startDay = dayMap[rangeMatch[1]];
+      const endDay = dayMap[rangeMatch[2]];
+      for (let d = startDay; d <= endDay; d++) {
+        if (d >= 0 && d <= 6) {
+          times.forEach(t => result[d].push({ ...t }));
+        }
+      }
+    } else if (dayMatches.length > 0) {
+      // 指定星期
+      dayMatches.forEach(dm => {
+        const day = dayMap[dm[1]];
+        if (day !== undefined) {
+          times.forEach(t => result[day].push({ ...t }));
+        }
+      });
+    } else {
+      // 无法确定星期，尝试从位置推断（通常课表第一列是周一，最后是周五）
+      // 简单策略：检查是否包含"午"判断上下午
+      const hasMorning = /上午|[早朝][上餐]?饭?|第[一二三四]节/.test(line);
+      const hasAfternoon = /下午|第[五六七八]节/.test(line);
+      // 默认尝试匹配所有工作日
+      [1,2,3,4,5].forEach(d => {
+        times.forEach(t => result[d].push({ ...t }));
+      });
+    }
+  }
+
+  // 去重（同一时间同一课程不重复）
+  Object.keys(result).forEach(k => {
+    const seen = new Set();
+    result[k] = result[k].filter(slot => {
+      const key = slot.start + slot.end + slot.name;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return true;
+    });
+  });
+
+  return result;
+}
+
+// 渲染识别结果
+function renderOcrResult(schedule) {
+  const area = document.getElementById('ocrResultArea');
+  const dayLabels = { 0:'周日',1:'周一',2:'周二',3:'周三',4:'周四',5:'周五',6:'周六' };
+  const dayColors = { 0:'#f5f5f0',1:'#EEEDFE',2:'#E6F1FB',3:'#FAEEDA',4:'#E1F5EE',5:'#FBEAF0',6:'#f5f5f0' };
+  const dayTextColors = { 0:'#888780',1:'#534AB7',2:'#185FA5',3:'#854F0B',4:'#1D9E75',5:'#993556',6:'#888780' };
+
+  let html = '';
+  let hasAny = false;
+  [1,2,3,4,5,6,0].forEach(d => {
+    const slots = schedule[d] || [];
+    if (slots.length === 0) return;
+    hasAny = true;
+    html += `<div class="ocr-day-result">
+      <div class="odr-header">
+        <span class="odr-day-tag" style="background:${dayColors[d]};color:${dayTextColors[d]}">${dayLabels[d]}</span>
+        <span style="font-size:11px;color:#888780">${slots.length} 节课</span>
+      </div>
+      <div class="odr-slots">`;
+    slots.forEach(slot => {
+      html += `<div class="odr-slot">
+        <span class="odr-slot-time">${slot.start}–${slot.end}</span>
+        <span class="odr-slot-name">${esc(slot.name)}</span>
+      </div>`;
+    });
+    html += `</div></div>`;
+  });
+
+  if (!hasAny) {
+    area.innerHTML = `<div class="ocr-empty">未能识别到课表时间，请手动录入</div>`;
+    return;
+  }
+
+  html = `<div style="font-size:12px;font-weight:500;color:#5F5E5A;margin-bottom:7px">识别结果（请确认）</div>` + html;
+  html += `<div class="ocr-actions">
+    <button class="btn-ghost" onclick="discardOcr()">重新识别</button>
+    <button class="btn-primary" style="flex:2" onclick="importOcrSchedule()">✓ 确认导入课表</button>
+  </div>`;
+  area.innerHTML = html;
+}
+
+// 显示原始识别文字（识别不好时）
+function renderOcrRawText(text) {
+  document.getElementById('ocrResultArea').innerHTML = `
+    <div style="font-size:12px;font-weight:500;color:#5F5E5A;margin-bottom:7px">识别原文</div>
+    <div class="ocr-result">${esc(text || '(无内容)')}</div>
+    <div class="ocr-actions">
+      <button class="btn-ghost" onclick="discardOcr()">重新识别</button>
+    </div>`;
+}
+
+// 导入 OCR 结果到课表
+function importOcrSchedule() {
+  if (!parsedSchedule) return;
+  // 合并到现有课表（不清空，追加或覆盖同名时段）
+  Object.keys(parsedSchedule).forEach(day => {
+    const slots = parsedSchedule[day];
+    if (!slots || !slots.length) return;
+    // 替换当天课表
+    timetable[day] = slots.filter(s => s.start && s.end && s.start < s.end);
+  });
+  renderTimetable();
+  discardOcr();
+  toast('课表已导入！可前往查看');
+}
+
+// 放弃本次识别
+function discardOcr() {
+  document.getElementById('ocrPreviewArea').innerHTML = '';
+  document.getElementById('ocrResultArea').innerHTML = '';
+  parsedSchedule = null;
+  // 清空文件输入
+  const input = document.getElementById('ocrInput');
+  if (input) input.value = '';
+}
+
+function addTask() {
+  const name = document.getElementById('iName').value.trim();
+  if (!name) { toast('请输入任务名称'); return; }
+  const total = parseFloat(document.getElementById('iTotal').value);
+  const start = parseFloat(document.getElementById('iStart').value)||0;
+  if (!total||total<=0) { toast('请填写正确的总量'); return; }
+  if (start>=total) { toast('起始进度不能超过总量'); return; }
+  const from = document.getElementById('iFrom').value;
+  const to   = document.getElementById('iTo').value;
+  if (!from||!to||from>to) { toast('日期范围有误'); return; }
+  tasks.push({ id:Date.now(), name, subject:selectedSubject, unit:selectedUnit, total, startProgress:start,
+    remaining:total-start, from, to, priority:selectedPriority, note:document.getElementById('iNote').value.trim() });
+  document.getElementById('iName').value=''; document.getElementById('iNote').value='';
+  document.getElementById('iTotal').value='200'; document.getElementById('iStart').value='0';
+  renderTaskList();
+  toast('任务已添加');
+}
+function delTask(id) { tasks=tasks.filter(t=>t.id!==id); renderTaskList(); toast('已删除'); }
+function renderTaskList() {
+  const el = document.getElementById('taskListEl');
+  document.getElementById('taskBadge').textContent = tasks.length ? ` (${tasks.length})` : '';
+  if (!tasks.length) { el.innerHTML='<div style="text-align:center;padding:28px 0;color:#B4B2A9;font-size:12px">还没有任务</div>'; return; }
+  el.innerHTML = tasks.map(t => {
+    const pct = Math.round(t.startProgress/t.total*100);
+    const color = SUBJECT_COLORS[t.subject]||'#534AB7';
+    return `<div class="task-card"><div class="tc-header"><span class="tc-name">${esc(t.name)}</span>
+      <button class="btn-danger-sm" onclick="delTask(${t.id})">×</button></div>
+      <div class="tc-tags"><span class="tag tag-s">${SUBJECT_ICONS[t.subject]||''} ${SUBJECT_LABELS[t.subject]||t.subject}</span>
+        <span class="tag tag-${{high:'h',medium:'m',low:'l'}[t.priority]}">${{high:'高优先',medium:'中优先',low:'低优先'}[t.priority]}</span></div>
+      <div class="tc-meta">${t.from} → ${t.to} · 剩 ${t.remaining} ${UNIT_LABELS[t.unit]}</div>
+      <div style="display:flex;justify-content:space-between;font-size:10px;color:#B4B2A9;margin-top:5px"><span>${t.startProgress}/${t.total}</span><span>${pct}%</span></div>
+      <div class="pbar-bg"><div class="pbar-fill" style="width:${pct}%;background:${color}"></div></div></div>`;
+  }).join('');
+}
+
+// ============================================================
+// 工具函数
+// ============================================================
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function fmtDate(d){return d.toISOString().split('T')[0];}
+function getDates(from,to){
+  const out=[],cur=new Date(from+'T00:00:00'),end=new Date(to+'T00:00:00');
+  while(cur<=end){out.push(fmtDate(cur));cur.setDate(cur.getDate()+1);}return out;
+}
+function dowOf(ds){return new Date(ds+'T00:00:00').getDay();}
+function isStudyDay(ds){return studyDays.has(dowOf(ds));}
+function isWeekend(ds){const d=dowOf(ds);return d===0||d===6;}
+function t2m(ts){const[h,m]=ts.split(':').map(Number);return h*60+m;}
+function m2t(m){return String(Math.floor(m/60)).padStart(2,'0')+':'+String(m%60).padStart(2,'0');}
+
+// ============================================================
+// 获取某天的空闲时间段（考虑课表、偏好时段）
+// ============================================================
+function getDayFreeSlots(dateStr, settings) {
+  const d = dowOf(dateStr);
+  const weekend = isWeekend(dateStr);
+
+  // 全天可用范围 06:00 – 24:00
+  const dayStart = 6*60, dayEnd = 24*60;
+
+  // 1. 获取当天上课时间（周末不受课表限制）
+  const classes = weekend ? [] : (timetable[d]||[]).filter(c=>c.start&&c.end);
+  // 合并/排序上课时间段
+  const blocked = classes.map(c=>({s:t2m(c.start),e:t2m(c.end),name:c.name||'课程'}))
+    .filter(c=>c.s<c.e).sort((a,b)=>a.s-b.s);
+
+  // 2. 偏好时段过滤（在空闲中保留偏好时段）
+  const prefChecked = document.querySelectorAll('#prefSlotContainer .fss-check:checked');
+  const prefIds = new Set([...prefChecked].map(e=>e.value));
+  const prefMins = PREF_SLOTS.filter(p=>prefIds.has(p.id));
+  // 若无勾选则使用全天
+  const prefRanges = prefMins.length ? prefMins : [{start:dayStart,end:dayEnd}];
+
+  // 3. 从全天空档中挖去上课时段，得到空闲
+  let free = [{s:dayStart,e:dayEnd}];
+  blocked.forEach(b => {
+    free = free.flatMap(seg => {
+      if (b.e<=seg.s||b.s>=seg.e) return [seg];
+      const res=[];
+      if (b.s>seg.s) res.push({s:seg.s,e:b.s});
+      if (b.e<seg.e) res.push({s:b.e,e:seg.e});
+      return res;
+    });
+  });
+
+  // 4. 与偏好时段取交集
+  const prefFree = [];
+  free.forEach(seg => {
+    prefRanges.forEach(pref => {
+      const s=Math.max(seg.s,pref.start), e=Math.min(seg.e,pref.end);
+      if (e-s >= settings.minFreeMins) prefFree.push({s,e});
+    });
+  });
+
+  // 5. 按 settings.minFreeMins 过滤太短的碎片，并标注来源（上课前/后/课间）
+  return prefFree.map(seg => ({
+    start: seg.s, end: seg.e, durationMins: seg.e - seg.s,
+    startStr: m2t(seg.s), endStr: m2t(seg.e),
+  }));
+}
+
+// ============================================================
+// 核心排班算法（基于空闲时段填充）
+// ============================================================
+function generate() {
+  if (!tasks.length) { toast('请先添加学习任务'); return; }
+  const planFrom = document.getElementById('sPlanFrom').value;
+  const planTo   = document.getElementById('sPlanTo').value;
+  if (!planFrom||!planTo) { toast('请在设置中填写计划日期范围'); return; }
+
+  const settings = {
+    dailyMax:  parseFloat(document.getElementById('sDailyMax').value)||4,
+    focusLen:  parseFloat(document.getElementById('sFocusLen').value)||1.5,
+    breakMins: parseInt(document.getElementById('sBreak').value)||15,
+    minFreeMins: parseInt(document.getElementById('sMinFree').value)||30,
+    wdFactor:  parseFloat(document.getElementById('sWdFactor').value)||1,
+    weFactor:  parseFloat(document.getElementById('sWeFactor').value)||1,
+  };
+
+  const allDates = getDates(planFrom, planTo);
+  const today = fmtDate(new Date());
+
+  const sorted = [...tasks].sort((a,b)=>{
+    const ps={high:3,medium:2,low:1};
+    if(ps[b.priority]!==ps[a.priority]) return ps[b.priority]-ps[a.priority];
+    return a.to<b.to?-1:1;
+  });
+
+  const RATES = { page:3, chapter:45, hour:60, video:25 };
+  function unitToMins(t,amt){ return amt*(RATES[t.unit]||30); }
+
+  const taskState={};
+  sorted.forEach(t=>{
+    taskState[t.id]={task:t,remainMins:unitToMins(t,t.remaining),totalMins:unitToMins(t,t.remaining),scheduled:[]};
+  });
+
+  const dayPlan={};
+  allDates.forEach(d=>{dayPlan[d]=[];});
+
+  allDates.forEach(date=>{
+    if(!isStudyDay(date)) return;
+    const we = isWeekend(date);
+    const factor = we ? settings.weFactor : settings.wdFactor;
+    let dayBudget = settings.dailyMax*60*factor;
+
+    // 获取当天空闲时段
+    const freeSlots = getDayFreeSlots(date, settings);
+    if(!freeSlots.length) return;
+
+    // 把空闲时段拆成 focusLen 大小的学习块
+    const studyBlocks = []; // {start, end, availMins}
+    freeSlots.forEach(slot => {
+      let cursor = slot.start;
+      while(cursor + settings.minFreeMins <= slot.end) {
+        const blockEnd = Math.min(cursor + settings.focusLen*60, slot.end);
+        if(blockEnd - cursor >= settings.minFreeMins) {
+          studyBlocks.push({start:cursor, end:blockEnd, avail:blockEnd-cursor});
+        }
+        cursor = blockEnd + settings.breakMins; // 休息
+      }
+    });
+
+    // 将任务依次填入学习块
+    let blockIdx = 0;
+    sorted.forEach(t=>{
+      const state = taskState[t.id];
+      if(state.remainMins<=0) return;
+      if(date<t.from||date>t.to) return;
+      if(dayBudget<=0) return;
+
+      while(blockIdx < studyBlocks.length && state.remainMins > 0 && dayBudget > 0) {
+        const block = studyBlocks[blockIdx];
+        if(block.avail<=0){blockIdx++;continue;}
+
+        const allocMins = Math.min(block.avail, state.remainMins, dayBudget);
+        if(allocMins < 10){blockIdx++;continue;}
+
+        const actualEnd = block.start + allocMins;
+        const rate = RATES[t.unit]||30;
+        const unitAmt = allocMins/rate;
+
+        dayPlan[date].push({
+          taskId:t.id, mins:allocMins, unitAmt,
+          timeFrom:m2t(block.start), timeTo:m2t(actualEnd), task:t
+        });
+        state.remainMins -= allocMins;
+        state.scheduled.push({date, mins:allocMins, unitAmt});
+        dayBudget -= allocMins;
+
+        // 消耗这个块
+        block.start += allocMins;
+        block.avail -= allocMins;
+        if(block.avail < 10) blockIdx++;
+        break; // 每个任务每轮只占一个块（多任务轮流）
+      }
+    });
+
+    // 对当天再过一遍（让高优任务多吃剩余时间）
+    sorted.forEach(t=>{
+      const state = taskState[t.id];
+      if(state.remainMins<=0||date<t.from||date>t.to||dayBudget<=0) return;
+      for(let bi=0;bi<studyBlocks.length;bi++){
+        const block=studyBlocks[bi];
+        if(block.avail<10) continue;
+        const allocMins=Math.min(block.avail,state.remainMins,dayBudget);
+        if(allocMins<10) continue;
+        const rate=RATES[t.unit]||30;
+        dayPlan[date].push({taskId:t.id,mins:allocMins,unitAmt:allocMins/rate,
+          timeFrom:m2t(block.start),timeTo:m2t(block.start+allocMins),task:t});
+        state.remainMins-=allocMins;
+        state.scheduled.push({date,mins:allocMins,unitAmt:allocMins/rate});
+        dayBudget-=allocMins;
+        block.start+=allocMins;block.avail-=allocMins;
+        if(state.remainMins<=0) break;
+      }
+    });
+  });
+
+  // 合并同一任务在同天的相邻条目（简化显示）
+  allDates.forEach(date=>{
+    const merged={};
+    dayPlan[date].forEach(item=>{
+      const key=item.taskId;
+      if(!merged[key]){merged[key]={...item};}
+      else{
+        merged[key].mins+=item.mins;
+        merged[key].unitAmt+=item.unitAmt;
+        merged[key].timeTo=item.timeTo;
+      }
+    });
+    dayPlan[date]=Object.values(merged).sort((a,b)=>t2m(a.timeFrom)-t2m(b.timeFrom));
+  });
+
+  plan={ allDates, planFrom, planTo, dayPlan, taskState, sorted, today, settings };
+  renderPlan();
+  updateTodayHeader();
+  if (currentView !== 'today') {
+    document.getElementById('planTitle').textContent=`${planFrom} — ${planTo} 学习计划`;
+    document.getElementById('planSubtitle').textContent=`${allDates.length} 天 · ${sorted.length} 项任务 · 基于课表空闲排布`;
+  }
+  toast('计划已生成');
+}
+
+function getScheduledBefore(taskId, date){
+  const st=plan.taskState[taskId];
+  if(!st) return 0;
+  let total=0;
+  st.scheduled.forEach(s=>{if(s.date<date)total+=s.unitAmt;});
+  return total;
+}
+
+// ============================================================
+// 渲染
+// ============================================================
+function switchView(v){
+  currentView=v;
+  ['today','day','overview','gantt'].forEach(k=>{
+    const el = document.getElementById('v'+k[0].toUpperCase()+k.slice(1));
+    if (el) el.classList.toggle('active',k===v);
+  });
+  renderPlan();
+}
+function renderPlan(){
+  if(!plan) return;
+  if(currentView==='today') renderToday();
+  else if(currentView==='day') renderDay();
+  else if(currentView==='overview') renderOverview();
+  else renderGantt();
+}
+
+// ---- 今日视图 ----
+function renderToday(){
+  const today = getToday();
+  const todayInfo = checkinData[today] || null;
+  const streak = getStreak();
+
+  let html = '';
+
+  // 无计划提示
+  if (!plan) {
+    html = `<div class="empty-s">
+      <div class="ei">📌</div>
+      <h3>还没有生成学习计划</h3>
+      <p>先添加任务并生成计划表，就能在今日视图中跟进每日学习进度</p>
+    </div>`;
+    document.getElementById('mainBody').innerHTML = html;
+    return;
+  }
+
+  // 今日统计卡片
+  const plannedMins = plan.dayPlan[today] ? plan.dayPlan[today].reduce((s,x)=>s+x.mins,0) : 0;
+  const plannedItems = plan.dayPlan[today] || [];
+  const actualMins = todayActualMins;
+  const doneRate = plannedMins > 0 ? Math.min(100, Math.round(actualMins / plannedMins * 100)) : 0;
+  const streakCount = streak;
+
+  html += `<div class="today-summary">
+    <div class="ts-card">
+      <div class="ts-icon">🔥</div>
+      <div class="ts-n" style="color:#534AB7">${streakCount}</div>
+      <div class="ts-l">连续打卡</div>
+    </div>
+    <div class="ts-card">
+      <div class="ts-icon">⏱</div>
+      <div class="ts-n">${actualMins}</div>
+      <div class="ts-l">实际分钟</div>
+    </div>
+    <div class="ts-card">
+      <div class="ts-icon">${todayInfo ? '✅' : '📋'}</div>
+      <div class="ts-n" style="color:${todayInfo?'#1D9E75':'#534AB7'}">${todayInfo ? '已打卡' : '待打卡'}</div>
+      <div class="ts-l">${todayInfo ? todayInfo.time : ''}</div>
+    </div>
+  </div>`;
+
+  // 今日进度条
+  if (plannedMins > 0) {
+    html += `<div style="background:#fff;border-radius:12px;border:0.5px solid rgba(0,0,0,0.08);padding:14px 15px;margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:7px">
+        <span style="color:#5F5E5A">今日学习进度</span>
+        <span style="color:#534AB7;font-weight:500">${actualMins} / ${plannedMins} 分钟</span>
+      </div>
+      <div style="height:8px;background:rgba(0,0,0,0.06);border-radius:8px;overflow:hidden;margin-bottom:8px">
+        <div style="height:100%;width:${Math.min(100,doneRate)}%;background:linear-gradient(90deg,#534AB7,#7F77DD);border-radius:8px;transition:width 0.4s"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:#888780">
+        <span>${actualMins < plannedMins ? '还需 ' + (plannedMins - actualMins) + ' 分钟完成计划' : '今日计划已达标！🎉'}</span>
+        <span>${doneRate}%</span>
+      </div>
+    </div>`;
+  }
+
+  // 手动记录学习时间
+  html += `<div style="background:#fff;border-radius:12px;border:0.5px solid rgba(0,0,0,0.08);padding:13px 15px;margin-bottom:14px">
+    <div style="font-size:12px;font-weight:500;color:#5F5E5A;margin-bottom:10px">📝 记录今日学习时长</div>
+    <div style="display:flex;gap:8px;align-items:center">
+      <input type="number" id="manualMins" min="0" max="720" value="${actualMins}" placeholder="分钟" style="width:90px;flex:unset" />
+      <span style="font-size:12px;color:#888780">分钟</span>
+      <div style="flex:1"></div>
+      <button class="btn-ghost" onclick="updateTodayActual()">保存</button>
+    </div>
+    <div style="display:flex;gap:6px;margin-top:8px;flex-wrap:wrap">
+      <button class="btn-ghost" style="font-size:11px;padding:3px 10px" onclick="addMins(15)">+15分钟</button>
+      <button class="btn-ghost" style="font-size:11px;padding:3px 10px" onclick="addMins(30)">+30分钟</button>
+      <button class="btn-ghost" style="font-size:11px;padding:3px 10px" onclick="addMins(60)">+1小时</button>
+      <button class="btn-ghost" style="font-size:11px;padding:3px 10px" onclick="addMins(120)">+2小时</button>
+    </div>
+  </div>`;
+
+  // 今日计划任务列表
+  html += `<div style="font-size:12px;font-weight:500;color:#5F5E5A;margin-bottom:9px">📋 今日计划</div>`;
+
+  if (!plannedItems.length) {
+    html += `<div style="background:#fff;border-radius:12px;border:0.5px solid rgba(0,0,0,0.08);padding:20px;text-align:center;color:#B4B2A9;font-size:12px">
+      今日暂无计划安排，好好休息一下吧 🌿
+    </div>`;
+  } else {
+    html += `<div class="today-plan-list">`;
+    plannedItems.forEach(item => {
+      const t = item.task;
+      const color = SUBJECT_COLORS[t.subject] || '#534AB7';
+      const icon = SUBJECT_ICONS[t.subject] || '📚';
+      const isDone = todayInfo && todayInfo.checked;
+      const unitAmt = item.unitAmt;
+      const amtStr = t.unit === 'page' ? `约 ${Math.round(unitAmt)} 页`
+        : t.unit === 'chapter' ? `约 ${unitAmt.toFixed(1)} 章`
+        : t.unit === 'hour' ? `${(item.mins/60).toFixed(1)} 小时`
+        : `约 ${Math.round(unitAmt)} 个视频`;
+      html += `<div class="tp-item" onclick="toggleTaskDone('${t.id}')">
+        <div class="tp-check ${isDone ? 'done' : ''}" style="${!isDone ? 'border-color:' + color : ''}">
+          ${isDone ? '✓' : ''}
+        </div>
+        <div class="tp-icon">${icon}</div>
+        <div class="tp-info">
+          <div class="tp-name">${esc(t.name)}</div>
+          <div class="tp-meta">${item.timeFrom}–${item.timeTo} · ${amtStr} · ${(item.mins/60).toFixed(1)}h</div>
+        </div>
+        <span class="tp-badge ${isDone ? 'done' : 'pending'}">${isDone ? '✓ 完成' : '○ 待完成'}</span>
+      </div>`;
+    });
+    html += `</div>`;
+  }
+
+  // 提示
+  const dow = new Date().getDay();
+  const isStudy = studyDays.has(dow);
+  if (isStudy && !plannedItems.length && !todayInfo) {
+    html += `<div class="today-tip">
+      <span style="font-size:15px">💡</span>
+      <span>今日是学习日但暂无计划安排。<strong>生成计划</strong>后，这里会显示今日的学习任务，方便你跟踪进度。</span>
+    </div>`;
+  } else if (!isStudy) {
+    html += `<div class="today-tip" style="background:#E1F5EE;color:#1D9E75">
+      <span style="font-size:15px">🌿</span>
+      <span>今天是休息日，好好放松一下吧！明天继续加油～</span>
+    </div>`;
+  }
+
+  document.getElementById('mainBody').innerHTML = html;
+  updateTodayHeader();
+}
+
+function addMins(mins) {
+  todayActualMins = (todayActualMins || 0) + mins;
+  document.getElementById('manualMins').value = todayActualMins;
+  localStorage.setItem('todayActualMins', todayActualMins);
+}
+
+function updateTodayActual() {
+  const val = parseInt(document.getElementById('manualMins').value) || 0;
+  todayActualMins = val;
+  localStorage.setItem('todayActualMins', todayActualMins);
+  toast('已保存');
+  renderToday();
+}
+
+function toggleTaskDone(taskId) {
+  const today = getToday();
+  if (checkinData[today]) {
+    // 已有打卡记录，不需要额外操作
+    toast('任务已标记完成！');
+  } else {
+    toast('先完成今日打卡吧 📌');
+  }
+}
+
+// ---- 日程视图 ----
+function renderDay(){
+  const{allDates,dayPlan,today}=plan;
+  let totalMins=0,activeDays=0;
+  allDates.forEach(d=>{if(dayPlan[d].length){activeDays++;totalMins+=dayPlan[d].reduce((s,x)=>s+x.mins,0);}});
+
+  let html=`<div class="stats-row">
+    <div class="stat-box"><div class="sb-lbl">学习天数</div><div class="sb-val">${activeDays}</div><div class="sb-sub">共 ${allDates.length} 天</div></div>
+    <div class="stat-box"><div class="sb-lbl">任务数</div><div class="sb-val">${tasks.length}</div><div class="sb-sub">${tasks.filter(t=>plan.taskState[t.id]?.remainMins<=0).length} 项可完成</div></div>
+    <div class="stat-box"><div class="sb-lbl">计划学时</div><div class="sb-val">${(totalMins/60).toFixed(1)}h</div><div class="sb-sub">日均 ${activeDays?(totalMins/activeDays/60).toFixed(1):0}h</div></div>
+    <div class="stat-box"><div class="sb-lbl">高优先</div><div class="sb-val" style="color:#A32D2D">${tasks.filter(t=>t.priority==='high').length}</div><div class="sb-sub">中 ${tasks.filter(t=>t.priority==='medium').length} · 低 ${tasks.filter(t=>t.priority==='low').length}</div></div>
+  </div><div class="day-cards">`;
+
+  allDates.forEach(date=>{
+    const items=dayPlan[date];
+    const dd=new Date(date+'T00:00:00');
+    const label=`${dd.getMonth()+1}月${dd.getDate()}日 ${DAY_NAMES[dd.getDay()]}`;
+    const isToday=date===today;
+    const isStudy=isStudyDay(date);
+    const we=isWeekend(date);
+    const headCls=isToday?'tday':we?'weekend':isStudy?'wday':'noday';
+    const totalH=items.reduce((s,x)=>s+x.mins,0)/60;
+
+    // 当天课程（用于在日程中显示灰色条目）
+    const dow=dowOf(date);
+    const dayClasses=we?[]:(timetable[dow]||[]).filter(c=>c.start&&c.end).sort((a,b)=>t2m(a.start)-t2m(b.start));
+
+    html+=`<div class="day-card">
+      <div class="dc-head ${headCls}">
+        <h3>${label}${isToday?' (今天)':''}</h3>
+        <span class="dc-right">${!isStudy?'休息日':we?'周末 · '+(items.length?`${items.length}项·${totalH.toFixed(1)}h`:'无安排'):(items.length?`${items.length}项·${totalH.toFixed(1)}h`:'今日无安排')}</span>
+      </div>`;
+
+    if(!isStudy){
+      html+=`<div class="holiday-note">休息日，好好放松 🌙</div>`;
+    } else {
+      // 合并学习项目和课程，按时间排序
+      const allItems=[];
+      dayClasses.forEach(c=>allItems.push({type:'class',timeFrom:c.start,timeTo:c.end,name:c.name||'课程'}));
+      items.forEach(i=>allItems.push({type:'study',...i}));
+      allItems.sort((a,b)=>t2m(a.timeFrom)-t2m(b.timeFrom));
+
+      if(!allItems.length){
+        html+=`<div class="holiday-note">今日无学习安排</div>`;
+      } else {
+        html+=`<div class="day-items">`;
+        allItems.forEach(item=>{
+          if(item.type==='class'){
+            html+=`<div class="day-item class-item">
+              <div class="di-time">${item.timeFrom}<br>${item.timeTo}</div>
+              <div class="di-body">
+                <div class="di-name" style="color:#888780">🏫 ${esc(item.name)}</div>
+                <div class="di-detail" style="color:#D3D1C7">上课时间</div>
+              </div></div>`;
+          } else {
+            const t=item.task;
+            const color=SUBJECT_COLORS[t.subject]||'#534AB7';
+            const icon=SUBJECT_ICONS[t.subject]||'📚';
+            const unitAmt=item.unitAmt;
+            const before=getScheduledBefore(t.id,date);
+            const amtStr=t.unit==='page'?`第${Math.round(t.startProgress+before)}–${Math.round(t.startProgress+before+unitAmt)}页`
+              :t.unit==='chapter'?`约${unitAmt.toFixed(1)}章`
+              :t.unit==='hour'?`${(item.mins/60).toFixed(1)}小时`
+              :`${Math.round(unitAmt)}个视频`;
+            const prioStr={high:'🔴高优',medium:'🟡中优',low:'🟢低优'}[t.priority];
+            html+=`<div class="day-item">
+              <div class="di-time">${item.timeFrom}<br>${item.timeTo}</div>
+              <div class="di-body">
+                <div class="di-name">${icon} ${esc(t.name)}</div>
+                <div class="di-detail">${amtStr} · ${(item.mins/60).toFixed(1)}h · ${prioStr}</div>
+                ${t.note?`<div class="di-note">${esc(t.note)}</div>`:''}
+                <div class="di-bar" style="background:${color};width:${Math.min(100,(item.mins/(plan.settings.dailyMax*60*0.5))*100)}%"></div>
+              </div></div>`;
+          }
+        });
+        html+=`</div>`;
+      }
+    }
+    html+=`</div>`;
+  });
+
+  html+=`</div>`;
+  document.getElementById('mainBody').innerHTML=html;
+}
+
+// ---- 任务总览 ----
+function renderOverview(){
+  const{taskState}=plan;
+  let html=`<div class="stats-row">
+    <div class="stat-box"><div class="sb-lbl">任务数</div><div class="sb-val">${tasks.length}</div></div>
+    <div class="stat-box"><div class="sb-lbl">可完成</div><div class="sb-val" style="color:#1D9E75">${tasks.filter(t=>taskState[t.id]&&taskState[t.id].remainMins<=0).length}</div><div class="sb-sub">时间内完成</div></div>
+    <div class="stat-box"><div class="sb-lbl">未完成</div><div class="sb-val" style="color:#E24B4A">${tasks.filter(t=>taskState[t.id]&&taskState[t.id].remainMins>0).length}</div><div class="sb-sub">时间不足</div></div>
+    <div class="stat-box"><div class="sb-lbl">高优先</div><div class="sb-val">${tasks.filter(t=>t.priority==='high').length}</div></div>
+  </div><div class="ov-grid">`;
+
+  tasks.forEach(t=>{
+    const state=taskState[t.id];
+    const color=SUBJECT_COLORS[t.subject]||'#534AB7';
+    const light=SUBJECT_LIGHT[t.subject]||'#EEEDFE';
+    const icon=SUBJECT_ICONS[t.subject]||'📚';
+    const schedMins=state.totalMins-state.remainMins;
+    const pct=Math.min(100,Math.round(schedMins/state.totalMins*100));
+    const rate={page:3,chapter:45,hour:60,video:25}[t.unit]||30;
+    const schedUnits=schedMins/rate;
+    const canFinish=state.remainMins<=0;
+    const schedDays=state.scheduled.length;
+    html+=`<div class="ov-card">
+      <div class="ovc-head">
+        <div class="ovc-icon" style="background:${light};color:${color}">${icon}</div>
+        <div class="ovc-info"><h3>${esc(t.name)}</h3><p>${SUBJECT_LABELS[t.subject]} · ${t.from} → ${t.to}</p></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:#888780;margin-bottom:3px">
+        <span>计划完成 ${Math.round(schedUnits)} / ${t.remaining} ${UNIT_LABELS[t.unit]}</span>
+        <span style="color:${canFinish?'#1D9E75':'#E24B4A'};font-weight:500">${canFinish?'✓ 可完成':'⚠ 时间不足'}</span>
+      </div>
+      <div class="ovc-pbar-bg"><div class="ovc-pbar-fill" style="width:${pct}%;background:${color}"></div></div>
+      <div class="ovc-stats">
+        <div class="ovc-stat"><div class="n">${schedDays}</div><div class="l">学习天数</div></div>
+        <div class="ovc-stat"><div class="n">${(schedMins/60).toFixed(1)}h</div><div class="l">计划学时</div></div>
+        <div class="ovc-stat"><div class="n">${schedDays>0?(schedMins/schedDays/60).toFixed(1):0}h</div><div class="l">日均</div></div>
+      </div>
+      ${t.note?`<div style="font-size:11px;color:#B4B2A9;margin-top:8px;padding-top:7px;border-top:0.5px solid rgba(0,0,0,0.06)">${esc(t.note)}</div>`:''}
+    </div>`;
+  });
+  html+=`</div>`;
+  document.getElementById('mainBody').innerHTML=html;
+}
+
+// ---- 甘特图 ----
+function renderGantt(){
+  const{allDates,dayPlan,today}=plan;
+  let html=`<div class="gantt-wrap"><div class="gantt-head">
+    <div class="gantt-nc">学习任务</div><div class="gantt-dr">`;
+  allDates.forEach(date=>{
+    const dd=new Date(date+'T00:00:00');
+    const isToday=date===today,we=isWeekend(date),noStudy=!isStudyDay(date);
+    html+=`<div class="gantt-dc ${isToday?'tc':noStudy?'hc':we?'wec':''}">${dd.getDate()}<br>${DAY_NAMES_SHORT[dd.getDay()]}</div>`;
+  });
+  html+=`</div></div><div>`;
+  tasks.forEach(t=>{
+    const color=SUBJECT_COLORS[t.subject]||'#534AB7';
+    const light=SUBJECT_LIGHT[t.subject]||'#EEEDFE';
+    const icon=SUBJECT_ICONS[t.subject]||'📚';
+    const state=plan.taskState[t.id];
+    const pct=Math.min(100,Math.round((state.totalMins-state.remainMins)/state.totalMins*100));
+    html+=`<div class="gantt-row"><div class="gantt-rn">
+      <span style="color:${color}">${icon} ${esc(t.name)}</span>
+      <small>${SUBJECT_LABELS[t.subject]} · ${pct}%</small>
+    </div><div class="gantt-cells">`;
+    allDates.forEach(date=>{
+      const we=isWeekend(date),noStudy=!isStudyDay(date);
+      const items=dayPlan[date].filter(x=>x.taskId===t.id);
+      html+=`<div class="gantt-cell ${noStudy?'hc':we?'wec':''}">`;
+      if(items.length){
+        const mins=items.reduce((s,x)=>s+x.mins,0);
+        html+=`<div class="gantt-block" style="background:${light};color:${color};border:1px solid ${color}33" title="${esc(t.name)}: ${(mins/60).toFixed(1)}h">${(mins/60).toFixed(1)}h</div>`;
+      }
+      html+=`</div>`;
+    });
+    html+=`</div></div>`;
+  });
+  html+=`</div></div>`;
+  document.getElementById('mainBody').innerHTML=html;
+}
+
+// ============================================================
+// 导出
+// ============================================================
+function exportPlan(){
+  if(!plan){toast('请先生成计划');return;}
+  const{allDates,dayPlan}=plan;
+  let text=`学习计划表\n${'='.repeat(40)}\n${plan.planFrom} 至 ${plan.planTo}\n\n`;
+  allDates.forEach(date=>{
+    const dd=new Date(date+'T00:00:00');
+    const items=dayPlan[date];
+    const dow=dowOf(date);
+    const classes=(isWeekend(date)?[]:(timetable[dow]||[]).filter(c=>c.start&&c.end));
+    text+=`【${date} ${DAY_NAMES[dd.getDay()]}】${!isStudyDay(date)?'（休息日）':''}\n`;
+    if(isStudyDay(date)){
+      if(classes.length) classes.forEach(c=>text+=`  [上课] ${c.start}-${c.end}  ${c.name||'课程'}\n`);
+      if(items.length) items.forEach(i=>text+=`  [学习] ${i.timeFrom}-${i.timeTo}  ${i.task.name}  ${(i.mins/60).toFixed(1)}h\n`);
+    }
+    text+='\n';
+  });
+  const blob=new Blob([text],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download=`学习计划_${plan.planFrom}_${plan.planTo}.txt`;a.click();
+  toast('已导出');
+}
+
+// ============================================================
+// 示例数据
+// ============================================================
+function loadSample(){
+  const today=new Date();
+  const d=n=>{const t=new Date(today);t.setDate(today.getDate()+n);return fmtDate(t);};
+  tasks=[
+    {id:1,name:'读完《深度学习》前5章',subject:'tech',unit:'page',total:300,startProgress:0,remaining:300,from:d(0),to:d(20),priority:'high',note:'B站配套课程同步'},
+    {id:2,name:'学完Python数据分析课程',subject:'tech',unit:'video',total:50,startProgress:10,remaining:40,from:d(0),to:d(25),priority:'high',note:'每节课做练习'},
+    {id:3,name:'背完四级高频词汇',subject:'lang',unit:'page',total:120,startProgress:0,remaining:120,from:d(0),to:d(30),priority:'medium',note:'每天早上背单词'},
+    {id:4,name:'精读《原则》',subject:'biz',unit:'chapter',total:25,startProgress:5,remaining:20,from:d(5),to:d(30),priority:'low',note:'睡前阅读'},
+  ];
+  document.getElementById('sPlanFrom').value=d(0);
+  document.getElementById('sPlanTo').value=d(30);
+  document.querySelectorAll('.wd-chip').forEach(el=>{
+    studyDays.add(parseInt(el.dataset.d));el.classList.add('selected');
+  });
+  // 同时载入示例课表
+  loadSampleTimetable();
+  renderTaskList();
+  toast('示例数据已载入，切换到"课表"标签可查看，然后生成计划');
+}
+
+// ============================================================
+// 打卡功能
+// ============================================================
+function getToday() { return fmtDate(new Date()); }
+
+function doCheckin() {
+  const today = getToday();
+  const now = new Date();
+  const timeStr = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+  checkinData[today] = {
+    checked: true,
+    time: timeStr,
+    actualMins: todayActualMins,
+    date: today
+  };
+  saveCheckins();
+  renderCheckinPanel();
+  toast('打卡成功！今日学习 ' + todayActualMins + ' 分钟 🌟');
+}
+
+function undoCheckin() {
+  const today = getToday();
+  delete checkinData[today];
+  saveCheckins();
+  renderCheckinPanel();
+  toast('已撤销今日打卡');
+}
+
+function saveCheckins() {
+  localStorage.setItem('studyCheckins', JSON.stringify(checkinData));
+}
+
+function getStreak() {
+  const today = getToday();
+  let streak = 0;
+  let d = new Date();
+  // 从今天往前数
+  while (true) {
+    const ds = fmtDate(d);
+    if (checkinData[ds] && checkinData[ds].checked) {
+      streak++;
+      d.setDate(d.getDate() - 1);
+    } else if (ds === today) {
+      // 今天还没打卡，不中断streak，继续往前
+      d.setDate(d.getDate() - 1);
+    } else {
+      break;
+    }
+  }
+  return streak;
+}
+
+function getMonthDays(year, month) {
+  // 返回 [dateStr, dayOfWeek, isToday, status]
+  // status: 'checked' | 'missed' | 'planned' | 'future' | 'none'
+  const firstDay = new Date(year, month, 1);
+  const lastDay = new Date(year, month + 1, 0);
+  const today = getToday();
+  const result = [];
+  // 填充空的天
+  for (let i = 0; i < firstDay.getDay(); i++) result.push(null);
+  for (let d = 1; d <= lastDay.getDate(); d++) {
+    const ds = `${year}-${String(month+1).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+    let status = 'none';
+    const dd = new Date(ds + 'T00:00:00');
+    const dow = dd.getDay();
+    const isStudyDay = studyDays.has(dow);
+    if (ds === today) status = 'today';
+    else if (ds in checkinData && checkinData[ds].checked) status = 'checked';
+    else if (ds < today) {
+      // 过去的study day但未打卡
+      if (isStudyDay) status = 'missed';
+      else status = 'none';
+    } else if (ds > today) {
+      if (isStudyDay) status = 'planned';
+      else status = 'none';
+    }
+    result.push({ ds, status, d });
+  }
+  return result;
+}
+
+function renderCheckinPanel() {
+  const today = getToday();
+  const todayInfo = checkinData[today] || null;
+  const streak = getStreak();
+  const now = new Date();
+  const currentMonth = now.getMonth();
+  const currentYear = now.getFullYear();
+
+  const monthNames = ['一月','二月','三月','四月','五月','六月','七月','八月','九月','十月','十一月','十二月'];
+  const dayLabels = ['日','一','二','三','四','五','六'];
+
+  let calHtml = '';
+  const days = getMonthDays(currentYear, currentMonth);
+  days.forEach(item => {
+    if (!item) {
+      calHtml += '<div class="cal-day empty"></div>';
+    } else {
+      const cls = `cal-day ${item.status}`;
+      calHtml += `<div class="${cls}">${item.d}</div>`;
+    }
+  });
+
+  // 最近打卡记录
+  const sortedDates = Object.keys(checkinData).filter(k => checkinData[k].checked).sort().reverse().slice(0, 7);
+  let logHtml = '';
+  if (!sortedDates.length) {
+    logHtml = '<div style="text-align:center;padding:14px 0;color:#B4B2A9;font-size:12px">暂无打卡记录</div>';
+  } else {
+    sortedDates.forEach(ds => {
+      const entry = checkinData[ds];
+      const dd = new Date(ds + 'T00:00:00');
+      const label = `${dd.getMonth()+1}月${dd.getDate()}日(${DAY_NAMES[dd.getDay()]})`;
+      logHtml += `<div class="cl-item">
+        <div class="cl-dot" style="background:#1D9E75"></div>
+        <div class="cl-date">${label}</div>
+        <div class="cl-time">${entry.time || ''}</div>
+        <div class="cl-amount">${entry.actualMins || 0}分钟</div>
+      </div>`;
+    });
+  }
+
+  const btnLabel = todayInfo ? '✓ 今日已打卡' : '📌 今日打卡';
+  const btnClass = todayInfo ? 'checkin-btn checked' : 'checkin-btn';
+  const undoBtn = todayInfo ? `<button class="btn-ghost" style="width:100%;margin-top:6px;font-size:12px" onclick="undoCheckin()">撤销打卡</button>` : '';
+
+  document.getElementById('checkinPanel').innerHTML = `
+    <div class="checkin-hero">
+      <div class="ch-streak">🔥 ${streak}</div>
+      <div class="ch-streak-label">连续打卡天数</div>
+      <div class="ch-streak-sub">${todayInfo ? '今日已完成学习打卡！' : '今日还没打卡哦～'}</div>
+    </div>
+    <button class="${btnClass}" onclick="${todayInfo ? '' : 'doCheckin()'}">${btnLabel}</button>
+    ${undoBtn}
+    <div class="ch-divider">— ${currentYear}年${monthNames[currentMonth]} —</div>
+    <div class="checkin-cal-wrap">
+      <div class="cal-head">
+        <span class="cal-title">${currentYear}年${monthNames[currentMonth]}</span>
+      </div>
+      <div class="cal-grid">
+        ${dayLabels.map(d => `<div class="cal-dow">${d}</div>`).join('')}
+        ${calHtml}
+      </div>
+      <div style="display:flex;gap:12px;padding:8px 13px;border-top:0.5px solid rgba(0,0,0,0.05)">
+        <div style="display:flex;align-items:center;gap:5px;font-size:10px;color:#888780"><div style="width:10px;height:10px;border-radius:3px;background:#1D9E75"></div>已打卡</div>
+        <div style="display:flex;align-items:center;gap:5px;font-size:10px;color:#888780"><div style="width:10px;height:10px;border-radius:3px;background:#EEEDFE;border:1px solid #534AB7"></div>今天</div>
+        <div style="display:flex;align-items:center;gap:5px;font-size:10px;color:#888780"><div style="width:10px;height:10px;border-radius:3px;background:#FCEBEB"></div>已错过</div>
+        <div style="display:flex;align-items:center;gap:5px;font-size:10px;color:#888780"><div style="width:10px;height:10px;border-radius:3px;background:#EEEDFE;border:1px dashed #534AB7"></div>计划学习</div>
+      </div>
+    </div>
+    <div class="checkin-log">
+      <h4>📋 打卡记录</h4>
+      ${logHtml}
+    </div>
+  `;
+}
+
+// ============================================================
+// Toast
+// ============================================================
+let toastTimer;
+function toast(msg){
+  const el=document.getElementById('toast');
+  el.textContent=msg;el.classList.add('show');
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400);
+}
+</script>
+</body>
+</html>
