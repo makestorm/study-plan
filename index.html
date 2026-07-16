@@ -197,6 +197,49 @@ textarea { resize: vertical; min-height: 48px; }
 .gantt-cell.wec { background: #f7fdf9; }
 .gantt-block { position: absolute; top: 50%; transform: translateY(-50%); height: 20px; border-radius: 4px; display: flex; align-items: center; padding: 0 5px; font-size: 10px; font-weight: 500; overflow: hidden; white-space: nowrap; left: 2px; right: 2px; }
 
+/* ===== 增强甘特图 ===== */
+.gantt-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.gantt-row-wrap { position: relative; }
+.gantt-today-marker { position: absolute; top: 0; bottom: 0; width: 2px; background: #E24B4A; z-index: 5; pointer-events: none; }
+.gantt-today-marker::after { content: '今天'; position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-size: 10px; color: #E24B4A; font-weight: 600; white-space: nowrap; }
+.gantt-deadline-dot { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: #EF9F27; z-index: 5; top: 50%; transform: translate(-50%, -50%); }
+.gantt-deadline-dot::after { content: '截止'; position: absolute; top: -14px; left: 50%; transform: translateX(-50%); font-size: 9px; color: #EF9F27; font-weight: 600; white-space: nowrap; }
+.gantt-block-done { opacity: 0.55; position: relative; }
+.gantt-block-done::after { content: '✓'; position: absolute; right: 3px; top: 50%; transform: translateY(-50%); font-size: 9px; font-weight: 700; color: #1D9E75; }
+.gantt-block-past { opacity: 0.4; }
+.gantt-legend { display: flex; gap: 14px; padding: 10px 13px; border-top: 0.5px solid rgba(0,0,0,0.05); font-size: 10px; color: #888780; flex-wrap: wrap; }
+.gantt-legend-item { display: flex; align-items: center; gap: 4px; }
+
+/* ===== 进度图表 ===== */
+.chart-container { background: #fff; border-radius: 12px; border: 0.5px solid rgba(0,0,0,0.08); padding: 17px 17px; margin-bottom: 14px; overflow: hidden; }
+.chart-title { font-size: 13px; font-weight: 500; color: #5F5E5A; margin-bottom: 13px; display: flex; align-items: center; gap: 7px; }
+.chart-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.chart-row .chart-container { margin-bottom: 0; }
+.chart-svg { width: 100%; display: block; }
+.chart-legend { display: flex; gap: 14px; font-size: 11px; color: #5F5E5A; flex-wrap: wrap; justify-content: center; }
+.chart-legend-item { display: flex; align-items: center; gap: 5px; }
+.chart-legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.chart-tooltip { font-size: 10px; fill: #5F5E5A; }
+
+/* ===== 柱状图 ===== */
+.bar-chart { display: flex; align-items: flex-end; gap: 10px; height: 160px; padding: 0 6px; }
+.bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
+.bar-pair { display: flex; gap: 3px; align-items: flex-end; height: 100%; width: 100%; justify-content: center; }
+.bar-item { width: 14px; border-radius: 3px 3px 0 0; transition: height 0.5s ease; min-height: 2px; position: relative; cursor: pointer; }
+.bar-item.planned { background: #534AB7; opacity: 0.35; }
+.bar-item.actual { background: #1D9E75; }
+.bar-label { font-size: 10px; color: #888780; margin-top: 4px; }
+.bar-legend-row { display: flex; gap: 14px; justify-content: center; margin-top: 10px; font-size: 11px; color: #888780; }
+.bar-legend-row span { display: flex; align-items: center; gap: 5px; }
+.bar-legend-box { width: 12px; height: 8px; border-radius: 2px; }
+
+/* ===== 增强任务总览 ===== */
+.ovc-risk { display: inline-block; padding: 2px 7px; border-radius: 10px; font-size: 10px; font-weight: 500; margin-top: 4px; }
+.ovc-risk.good { background: #E1F5EE; color: #1D9E75; }
+.ovc-risk.warn { background: #FAEEDA; color: #854F0B; }
+.ovc-risk.bad { background: #FCEBEB; color: #E24B4A; }
+.ovc-est-finish { font-size: 10px; color: #B4B2A9; margin-top: 3px; }
+
 /* ===== 打卡面板 ===== */
 .checkin-hero { background: linear-gradient(135deg, #534AB7, #7F77DD); border-radius: 12px; padding: 16px; color: #fff; margin-bottom: 14px; text-align: center; }
 .ch-streak { font-size: 44px; font-weight: 700; line-height: 1; }
@@ -239,6 +282,8 @@ textarea { resize: vertical; min-height: 48px; }
 .today-plan-list { display: flex; flex-direction: column; gap: 10px; }
 .tp-item { background: #fff; border-radius: 12px; border: 0.5px solid rgba(0,0,0,0.08); padding: 13px 15px; display: flex; align-items: center; gap: 12px; cursor: pointer; transition: all 0.15s; }
 .tp-item:hover { border-color: #534AB7; box-shadow: 0 2px 8px rgba(83,74,183,0.08); }
+.tp-item-done { background: #f9f9f9 !important; border-color: rgba(0,0,0,0.06) !important; }
+.tp-item-done:hover { border-color: #1D9E75 !important; box-shadow: 0 2px 8px rgba(29,158,117,0.08) !important; }
 .tp-check { width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(0,0,0,0.15); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; transition: all 0.2s; }
 .tp-check.done { background: #1D9E75; border-color: #1D9E75; color: #fff; }
 .tp-icon { font-size: 20px; flex-shrink: 0; }
@@ -316,17 +361,19 @@ textarea { resize: vertical; min-height: 48px; }
       <input type="text" id="iName" placeholder="例：读完《深度学习》第1-5章" />
     </div>
     <div class="form-section">
-      <label class="form-label">学科类型</label>
+      <label class="form-label">任务类型</label>
       <div class="chip-grid-4" id="subjectGrid">
-        <div class="chip selected" data-v="tech" onclick="pickSubject(this)">💻 技术</div>
-        <div class="chip" data-v="lang" onclick="pickSubject(this)">🗣 语言</div>
-        <div class="chip" data-v="math" onclick="pickSubject(this)">📐 数学</div>
-        <div class="chip" data-v="biz" onclick="pickSubject(this)">📊 商业</div>
-        <div class="chip" data-v="art" onclick="pickSubject(this)">🎨 艺术</div>
-        <div class="chip" data-v="sci" onclick="pickSubject(this)">🔬 科学</div>
-        <div class="chip" data-v="hist" onclick="pickSubject(this)">📜 人文</div>
+        <div class="chip selected" data-v="exercise" onclick="pickSubject(this)">✏️ 习题</div>
+        <div class="chip" data-v="textbook" onclick="pickSubject(this)">📖 看教材</div>
+        <div class="chip" data-v="review" onclick="pickSubject(this)">🔄 复习</div>
+        <div class="chip" data-v="video" onclick="pickSubject(this)">🎬 看网课</div>
+        <div class="chip" data-v="memorize" onclick="pickSubject(this)">🧠 背诵</div>
+        <div class="chip" data-v="homework" onclick="pickSubject(this)">✍️ 写作业</div>
+        <div class="chip" data-v="notes" onclick="pickSubject(this)">📝 笔记</div>
         <div class="chip" data-v="other" onclick="pickSubject(this)">📚 其他</div>
+        <div class="chip" data-v="custom" onclick="pickSubject(this)">🔖 自定义</div>
       </div>
+      <input type="text" id="iCustomSubject" placeholder="输入自定义类型名（如：实验、调研...）" style="display:none;margin-top:6px" />
     </div>
     <div class="form-section">
       <label class="form-label">计量方式</label>
@@ -335,6 +382,20 @@ textarea { resize: vertical; min-height: 48px; }
         <div class="chip" data-v="chapter" onclick="pickUnit(this)">章节</div>
         <div class="chip" data-v="hour" onclick="pickUnit(this)">小时</div>
         <div class="chip" data-v="video" onclick="pickUnit(this)">视频数</div>
+        <div class="chip" data-v="problem" onclick="pickUnit(this)">题数</div>
+        <div class="chip" data-v="custom" onclick="pickUnit(this)">✨ 自定义</div>
+      </div>
+      <div id="customUnitRow" style="display:none;margin-top:6px">
+        <div class="form-row">
+          <div class="form-section" style="margin-bottom:0">
+            <label class="form-label" style="font-size:10px">单位名称</label>
+            <input type="text" id="iCustomUnit" placeholder="如：篇、套..." />
+          </div>
+          <div class="form-section" style="margin-bottom:0">
+            <label class="form-label" style="font-size:10px">每单位分钟数</label>
+            <input type="number" id="iCustomRate" min="1" value="30" />
+          </div>
+        </div>
       </div>
     </div>
     <div class="form-row" style="margin-bottom:12px">
@@ -397,6 +458,20 @@ textarea { resize: vertical; min-height: 48px; }
       </div>
       <div id="ocrPreviewArea"></div>
       <div id="ocrResultArea"></div>
+    </div>
+
+    <!-- Excel导入 -->
+    <div class="ocr-section">
+      <div style="font-size:12px;font-weight:500;color:#1D9E75;margin-bottom:7px;display:flex;align-items:center;gap:5px">
+        <span>📊</span> Excel课表导入
+      </div>
+      <div class="ocr-upload-area" id="excelUploadArea" style="border-color: rgba(29,158,117,0.3); background: #F0FAF5;">
+        <input type="file" accept=".xlsx,.xls,.csv" class="ocr-upload-input" id="excelInput" onchange="handleExcelFile(this)" />
+        <div class="ocr-upload-icon" style="color: #1D9E75;">📑</div>
+        <div class="ocr-upload-text" style="color: #1D9E75;">点击上传Excel课表</div>
+        <div class="ocr-upload-sub">支持 .xlsx、.xls、.csv 格式</div>
+      </div>
+      <div id="excelResultArea"></div>
     </div>
 
     <div style="font-size:11px;color:#B4B2A9;margin:8px 0;text-align:center">— 或手动录入 —</div>
@@ -517,6 +592,7 @@ textarea { resize: vertical; min-height: 48px; }
         <button class="vt" id="vDay" onclick="switchView('day')">日程</button>
         <button class="vt" id="vOverview" onclick="switchView('overview')">任务总览</button>
         <button class="vt" id="vGantt" onclick="switchView('gantt')">甘特图</button>
+        <button class="vt" id="vChart" onclick="switchView('chart')">📊 进度图表</button>
       </div>
       <button class="btn-export" onclick="exportPlan()">导出</button>
     </div>
@@ -550,6 +626,10 @@ textarea { resize: vertical; min-height: 48px; }
       console.warn('Tesseract.js CDN failed, OCR will not be available');
     });
   });
+  // 加载 SheetJS 用于 Excel 解析
+  loadScript('https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js', function(){}, function() {
+    console.warn('SheetJS CDN failed, Excel import will not be available');
+  });
 })();
 </script>
 <script>
@@ -560,13 +640,69 @@ let tasks = [];
 let plan  = null;
 let currentView = 'today';
 let studyDays = new Set([1,2,3,4,5]);
-let selectedSubject  = 'tech';
+let selectedSubject  = 'exercise';
 let selectedUnit     = 'page';
 let selectedPriority = 'medium';
-// 打卡数据: { '2026-05-20': { checked: true, time: '14:32', notes: '', actualMins: 120 }, ... }
+// 打卡数据: { '2026-05-20': { checked: true, time: '14:32', notes: '', actualMins: 120, doneTasks: [...] }, ... }
 let checkinData = JSON.parse(localStorage.getItem('studyCheckins') || '{}');
 // 今日实际学习分钟数（手动记录）
 let todayActualMins = parseInt(localStorage.getItem('todayActualMins') || '0');
+// 今日各任务完成状态: { 'date_taskId': true/false, ... }
+let todayTasksDone = JSON.parse(localStorage.getItem('todayTasksDone') || '{}');
+
+// ---- 应用状态持久化 ----
+function saveAppState() {
+  localStorage.setItem('app_tasks', JSON.stringify(tasks));
+  localStorage.setItem('app_timetable', JSON.stringify(timetable));
+  localStorage.setItem('app_studyDays', JSON.stringify([...studyDays]));
+  if (plan) localStorage.setItem('app_plan', JSON.stringify(plan));
+  // 时段偏好
+  const prefEls = document.querySelectorAll('#prefSlotContainer .fss-check');
+  if (prefEls.length) {
+    const prefs = {};
+    prefEls.forEach(el => { prefs[el.value] = el.checked; });
+    localStorage.setItem('app_prefSlots', JSON.stringify(prefs));
+  }
+}
+
+function loadAppState() {
+  try {
+    const savedTasks = localStorage.getItem('app_tasks');
+    if (savedTasks) tasks = JSON.parse(savedTasks);
+    const savedTimetable = localStorage.getItem('app_timetable');
+    if (savedTimetable) timetable = JSON.parse(savedTimetable);
+    const savedStudyDays = localStorage.getItem('app_studyDays');
+    if (savedStudyDays) studyDays = new Set(JSON.parse(savedStudyDays));
+    const savedPlan = localStorage.getItem('app_plan');
+    if (savedPlan) plan = JSON.parse(savedPlan);
+    const savedPrefs = localStorage.getItem('app_prefSlots');
+    if (savedPrefs) {
+      const prefs = JSON.parse(savedPrefs);
+      Object.entries(prefs).forEach(([k, v]) => {
+        const el = document.getElementById('ps' + ['early','morning','noon','afternoon','evening','night'].indexOf(k));
+        if (!el) { const q = document.querySelector(`#prefSlotContainer .fss-check[value="${k}"]`); if (q) q.checked = v; }
+      });
+    }
+    // 迁移旧学科数据（tech/lang/math/biz/art/sci/hist → other）
+    const validSubjects = Object.keys(SUBJECT_LABELS);
+    let migrated = false;
+    tasks.forEach(t => {
+      if (t.subject && !validSubjects.includes(t.subject)) { t.subject = 'other'; migrated = true; }
+    });
+    if (plan && plan.taskState) {
+      Object.values(plan.taskState).forEach(st => {
+        if (st.task && st.task.subject && !validSubjects.includes(st.task.subject)) { st.task.subject = 'other'; migrated = true; }
+      });
+    }
+    if (migrated) { saveAppState(); }
+    // 恢复学习日 chip 状态
+    document.querySelectorAll('.wd-chip').forEach(el => {
+      const d = parseInt(el.dataset.d);
+      if (studyDays.has(d)) el.classList.add('selected');
+      else el.classList.remove('selected');
+    });
+  } catch(e) { console.warn('加载应用状态失败', e); }
+}
 
 // 课表: { 1: [{start:'08:00',end:'09:40',name:'高等数学'}, ...], 2: [...], ... }
 // key = JS getDay() 0-6
@@ -574,13 +710,22 @@ let timetable = { 0:[], 1:[], 2:[], 3:[], 4:[], 5:[], 6:[] };
 
 const DAY_NAMES  = ['周日','周一','周二','周三','周四','周五','周六'];
 const DAY_NAMES_SHORT = ['日','一','二','三','四','五','六'];
-const SUBJECT_LABELS = { tech:'技术', lang:'语言', math:'数学', biz:'商业', art:'艺术', sci:'科学', hist:'人文', other:'其他' };
-const SUBJECT_ICONS  = { tech:'💻', lang:'🗣', math:'📐', biz:'📊', art:'🎨', sci:'🔬', hist:'📜', other:'📚' };
-const SUBJECT_COLORS = { tech:'#534AB7', lang:'#185FA5', math:'#854F0B', biz:'#0F6E56', art:'#993556', sci:'#185FA5', hist:'#5F5E5A', other:'#534AB7' };
-const SUBJECT_LIGHT  = { tech:'#EEEDFE', lang:'#E6F1FB', math:'#FAEEDA', biz:'#E1F5EE', art:'#FBEAF0', sci:'#E6F1FB', hist:'#f5f5f0', other:'#EEEDFE' };
-const UNIT_LABELS    = { page:'页', chapter:'章', hour:'小时', video:'个视频' };
-const UNIT_TOTALLBL  = { page:'总页数', chapter:'总章节数', hour:'总小时数', video:'视频总数' };
-const UNIT_STARTLBL  = { page:'起始页', chapter:'起始章', hour:'已学时长', video:'已看数量' };
+const SUBJECT_LABELS = { exercise:'习题', textbook:'看教材', review:'复习', video:'看网课', memorize:'背诵', homework:'写作业', notes:'笔记', other:'其他', custom:'自定义' };
+const SUBJECT_ICONS  = { exercise:'✏️', textbook:'📖', review:'🔄', video:'🎬', memorize:'🧠', homework:'✍️', notes:'📝', other:'📚', custom:'🔖' };
+const SUBJECT_COLORS = { exercise:'#534AB7', textbook:'#185FA5', review:'#0F6E56', video:'#993556', memorize:'#854F0B', homework:'#6B4F9E', notes:'#5F5E5A', other:'#534AB7', custom:'#7B68A6' };
+const SUBJECT_LIGHT  = { exercise:'#EEEDFE', textbook:'#E6F1FB', review:'#E1F5EE', video:'#FBEAF0', memorize:'#FAEEDA', homework:'#F0EDFB', notes:'#f5f5f0', other:'#EEEDFE', custom:'#F3F0FA' };
+const UNIT_LABELS    = { page:'页', chapter:'章', hour:'小时', video:'个视频', problem:'题', custom:'自定义' };
+const UNIT_TOTALLBL  = { page:'总页数', chapter:'总章节数', hour:'总小时数', video:'视频总数', problem:'总题数', custom:'总量' };
+const UNIT_STARTLBL  = { page:'起始页', chapter:'起始章', hour:'已学时长', video:'已看数量', problem:'已做题数', custom:'已完成' };
+const RATES          = { page:3, chapter:45, hour:60, video:25, problem:5 };
+
+// ---- 自定义类型/单位 辅助函数 ----
+function subjectLabel(t){ return t.subject==='custom' ? (t.customSubject||'自定义') : (SUBJECT_LABELS[t.subject]||t.subject); }
+function subjectIcon(t){  return t.subject==='custom' ? '🔖' : (SUBJECT_ICONS[t.subject]||'📚'); }
+function subjectColor(t){ return t.subject==='custom' ? '#7B68A6' : (SUBJECT_COLORS[t.subject]||'#534AB7'); }
+function subjectLight(t){ return t.subject==='custom' ? '#F3F0FA' : (SUBJECT_LIGHT[t.subject]||'#EEEDFE'); }
+function unitLabel(t){    return t.unit==='custom' ? (t.customUnit||'自定义') : (UNIT_LABELS[t.unit]||t.unit); }
+function unitRate(t){     const r=RATES[t.unit]; return r!==undefined ? r : (t.customRate||30); }
 const PREF_SLOTS = [
   { id:'early',     start: 6*60,  end: 8*60  },
   { id:'morning',   start: 8*60,  end:12*60  },
@@ -617,11 +762,14 @@ function updateTodayHeader() {
   const dayName = ['周日','周一','周二','周三','周四','周五','周六'][dow];
   const month = new Date().getMonth() + 1;
   const day = new Date().getDate();
+  const doneCount = getTodayDoneCount();
+  const totalCount = plan ? (plan.dayPlan[today] || []).length : 0;
+  const taskNote = totalCount > 0 ? ` · ${doneCount}/${totalCount}项` : '';
   document.getElementById('planTitle').textContent = `📌 ${month}月${day}日 ${dayName}`;
   if (todayInfo) {
-    document.getElementById('planSubtitle').textContent = `已打卡 · ${todayInfo.time} · ${actualMins}分钟 · 连续${streak}天 🔥`;
+    document.getElementById('planSubtitle').textContent = `已打卡 · ${todayInfo.time} · ${actualMins}分钟${taskNote} · 连续${streak}天 🔥`;
   } else {
-    document.getElementById('planSubtitle').textContent = `待打卡 · 实际 ${actualMins} 分钟 · 连续${streak}天 🔥`;
+    document.getElementById('planSubtitle').textContent = `待打卡 · 实际 ${actualMins} 分钟${taskNote} · 连续${streak}天 🔥`;
   }
 }
 
@@ -646,12 +794,15 @@ function switchTab(t) {
 function pickSubject(el) {
   document.querySelectorAll('#subjectGrid .chip').forEach(e => e.classList.remove('selected'));
   el.classList.add('selected'); selectedSubject = el.dataset.v;
+  document.getElementById('iCustomSubject').style.display = selectedSubject === 'custom' ? '' : 'none';
 }
 function pickUnit(el) {
   el.closest('.chip-grid-4').querySelectorAll('.chip').forEach(e => e.classList.remove('selected'));
   el.classList.add('selected'); selectedUnit = el.dataset.v;
-  document.getElementById('totalLabel').textContent = UNIT_TOTALLBL[selectedUnit];
-  document.getElementById('startLabel').textContent = UNIT_STARTLBL[selectedUnit];
+  const isCustom = selectedUnit === 'custom';
+  document.getElementById('customUnitRow').style.display = isCustom ? '' : 'none';
+  document.getElementById('totalLabel').textContent = isCustom ? '总量' : UNIT_TOTALLBL[selectedUnit];
+  document.getElementById('startLabel').textContent = isCustom ? '已完成' : UNIT_STARTLBL[selectedUnit];
 }
 function pickPriority(el) {
   el.closest('.chip-grid-3').querySelectorAll('.chip').forEach(e => e.classList.remove('selected'));
@@ -661,6 +812,7 @@ function toggleWd(el) {
   const d = parseInt(el.dataset.d);
   if (studyDays.has(d)) { studyDays.delete(d); el.classList.remove('selected'); }
   else { studyDays.add(d); el.classList.add('selected'); }
+  saveAppState();
 }
 
 // ============================================================
@@ -709,15 +861,18 @@ function addClass(day) {
   if (!timetable[day]) timetable[day] = [];
   timetable[day].push({start:'',end:'',name:''});
   refreshTtdSlots(day);
+  saveAppState();
 }
 function delClass(day, idx) {
   timetable[day].splice(idx, 1);
   refreshTtdSlots(day);
+  saveAppState();
 }
 function updateClass(day, idx, field, val) {
   if (!timetable[day][idx]) return;
   timetable[day][idx][field] = val;
   updateTtdSummary(day);
+  saveAppState();
 }
 function refreshTtdSlots(day) {
   const container = document.getElementById('ttdSlots'+day);
@@ -732,6 +887,7 @@ function clearTimetable() {
   timetable = {0:[],1:[],2:[],3:[],4:[],5:[],6:[]};
   renderTimetable();
   toast('课表已清空');
+  saveAppState();
 }
 function loadSampleTimetable() {
   timetable = {
@@ -746,24 +902,95 @@ function loadSampleTimetable() {
   // 打开周一
   toggleTtd(1);
   toast('示例课表已载入');
+  saveAppState();
 }
 
 // ============================================================
-// 图片识别 OCR 导入课表
+// 图片识别 OCR 导入课表（优化版）
 // ============================================================
 let ocrWorker = null;
+let ocrWorkerReady = false;
 let parsedSchedule = null; // { 1: [{start:'08:00',end:'09:40',name:'高等数学'}, ...], ... }
+let lastOcrText = ''; // 保存原始OCR文本用于调试
 
 // 文件上传处理
 function handleOcrFile(input) {
   const file = input.files[0];
   if (!file) return;
+  
+  // 检查文件大小限制
+  if (file.size > 10 * 1024 * 1024) {
+    toast('图片文件过大，请选择小于10MB的图片');
+    return;
+  }
+  
+  // 预加载OCR引擎（首次使用时）
+  if (!ocrWorkerReady && typeof Tesseract !== 'undefined') {
+    preloadOcrWorker();
+  }
+  
   const reader = new FileReader();
   reader.onload = function(e) {
     showOcrPreview(e.target.result, file.name);
-    runOcr(e.target.result);
+    // 图片预处理：压缩后再识别
+    compressImage(e.target.result, (compressedDataUrl) => {
+      runOcr(compressedDataUrl);
+    });
   };
   reader.readAsDataURL(file);
+}
+
+// 图片压缩处理
+function compressImage(dataUrl, callback) {
+  const img = new Image();
+  img.onload = function() {
+    // 最大尺寸限制
+    const maxSize = 1200;
+    let width = img.width;
+    let height = img.height;
+    
+    // 计算缩放比例
+    if (width > height && width > maxSize) {
+      height = (height * maxSize) / width;
+      width = maxSize;
+    } else if (height > maxSize) {
+      width = (width * maxSize) / height;
+      height = maxSize;
+    }
+    
+    // 创建canvas压缩
+    const canvas = document.createElement('canvas');
+    canvas.width = width;
+    canvas.height = height;
+    const ctx = canvas.getContext('2d');
+    
+    // 提高对比度帮助OCR识别
+    ctx.filter = 'contrast(1.2) brightness(1.05)';
+    ctx.drawImage(img, 0, 0, width, height);
+    
+    // 返回压缩后的图片
+    callback(canvas.toDataURL('image/jpeg', 0.8));
+  };
+  img.onerror = function() {
+    callback(dataUrl); // 失败则使用原图片
+  };
+  img.src = dataUrl;
+}
+
+// 预加载OCR引擎
+async function preloadOcrWorker() {
+  if (!ocrWorker && typeof Tesseract !== 'undefined') {
+    try {
+      ocrWorker = await Tesseract.createWorker('eng+chi', 1, {
+        logger: m => {
+          console.log('OCR预加载:', m.status);
+        }
+      });
+      ocrWorkerReady = true;
+    } catch (err) {
+      console.error('OCR预加载失败:', err);
+    }
+  }
 }
 
 // 显示图片预览 + 加载状态
@@ -781,7 +1008,7 @@ function showOcrPreview(dataUrl, fileName) {
   document.getElementById('ocrResultArea').innerHTML = '';
 }
 
-// 运行 OCR
+// 运行 OCR（优化版：复用Worker）
 async function runOcr(dataUrl) {
   // 检查 Tesseract.js 是否加载成功
   if (typeof Tesseract === 'undefined') {
@@ -795,51 +1022,68 @@ async function runOcr(dataUrl) {
     toast('OCR 加载失败，请重试');
     return;
   }
+  
+  const progressEl = document.getElementById('ocrProgress');
+  
   try {
-    const progressEl = document.getElementById('ocrProgress');
-    const worker = await Tesseract.createWorker('eng+chi', 1, {
-      logger: m => {
-        if (m.status === 'recognizing text') {
-          const pct = Math.round(m.progress * 100);
-          if (progressEl) progressEl.textContent = `识别进度 ${pct}%`;
-        } else if (progressEl) {
-          progressEl.textContent = {
-            'loading tesseract core': '加载识别引擎...',
-            'initializing tesseract': '初始化中...',
-            'loading language traineddata': '加载语言数据...',
-            'initializing api': '准备识别...',
-            'recognizing text': '识别中...',
-          }[m.status] || m.status;
+    // 获取或创建Worker（复用机制）
+    if (!ocrWorker) {
+      if (progressEl) progressEl.textContent = '正在初始化识别引擎...';
+      ocrWorker = await Tesseract.createWorker('eng+chi', 1, {
+        logger: m => {
+          if (m.status === 'recognizing text') {
+            const pct = Math.round(m.progress * 100);
+            if (progressEl) progressEl.textContent = `识别进度 ${pct}%`;
+          } else if (progressEl) {
+            progressEl.textContent = {
+              'loading tesseract core': '加载识别引擎...',
+              'initializing tesseract': '初始化中...',
+              'loading language traineddata': '加载语言数据...',
+              'initializing api': '准备识别...',
+              'recognizing text': '识别中...',
+            }[m.status] || m.status;
+          }
         }
-      }
-    });
-
-    const { data: { text } } = await worker.recognize(dataUrl);
-    await worker.terminate();
-
+      });
+      ocrWorkerReady = true;
+    }
+    
+    // 执行识别
+    if (progressEl) progressEl.textContent = '正在识别图片...';
+    const { data: { text } } = await ocrWorker.recognize(dataUrl);
+    
+    // 保存原始文本用于调试
+    lastOcrText = text;
+    
     // 隐藏加载
     const loading = document.getElementById('ocrLoading');
     if (loading) loading.style.display = 'none';
 
-    // 解析识别结果
-    parsedSchedule = parseScheduleText(text);
+    // 解析识别结果（增强版解析）
+    parsedSchedule = parseScheduleTextEnhanced(text);
 
-    if (parsedSchedule && Object.keys(parsedSchedule).some(k => parsedSchedule[k].length > 0)) {
+    // 检查解析结果
+    const hasSchedule = parsedSchedule && Object.keys(parsedSchedule).some(k => parsedSchedule[k].length > 0);
+    
+    if (hasSchedule) {
       renderOcrResult(parsedSchedule);
       toast('识别成功！请确认后一键导入');
     } else {
-      renderOcrRawText(text);
-      toast('未能识别到课表，请手动录入');
+      // 显示原始文本并提供手动编辑选项
+      renderOcrResultWithEdit(text);
+      toast('未能自动识别，请检查或手动编辑');
     }
   } catch(err) {
     console.error('OCR Error:', err);
     const loading = document.getElementById('ocrLoading');
     if (loading) loading.style.display = 'none';
+    
+    // 失败兜底：显示原始文本让用户手动处理
     document.getElementById('ocrResultArea').innerHTML = `
       <div class="ocr-status" style="color:#E24B4A;padding:10px">
         ⚠️ 识别出错：${(err.message || '未知错误').slice(0, 50)}
         <div style="margin-top:6px">
-          <button class="btn-ghost" onclick="discardOcr()">重新识别</button>
+          <button class="btn-ghost" onclick="discardOcr();handleOcrFile(document.getElementById('ocrInput'))">重新识别</button>
           <button class="btn-ghost" style="margin-left:6px" onclick="switchTab('timetable')">手动录入</button>
         </div>
       </div>`;
@@ -932,7 +1176,418 @@ function parseScheduleText(text) {
   return result;
 }
 
+// ============================================================
+// 增强版解析函数（优化识别效果）
+// ============================================================
+
+// 解析课表文字（增强版 - 支持表格课表）
+function parseScheduleTextEnhanced(text) {
+  const result = { 1:[], 2:[], 3:[], 4:[], 5:[], 6:[], 0:[] };
+  const dayMap = { '一':1,'二':2,'三':3,'四':4,'五':5,'六':6,'日':0,'天':0 };
+  
+  // 预处理：去除多余空白和干扰字符
+  const cleanText = text
+    .replace(/[\r\n]+/g, '\n')
+    .replace(/[ \t]+/g, ' ')
+    .replace(/[【】《》「」『』()（）]/g, ' ')
+    .replace(/[●◆▲△■□★☆✓✕✓]/g, ' ');
+
+  // 尝试分行解析
+  const lines = cleanText.split('\n')
+    .map(l => l.trim())
+    .filter(l => l.length > 1);
+
+  // 策略1：尝试表格模式解析（针对用户提供的课表格式）
+  const tableResult = parseTableSchedule(lines);
+  if (Object.keys(tableResult).some(k => tableResult[k].length > 0)) {
+    Object.keys(tableResult).forEach(k => {
+      result[k] = [...result[k], ...tableResult[k]];
+    });
+  }
+
+  // 策略2：尝试传统行模式解析
+  const lineResult = parseLineSchedule(lines);
+  if (Object.keys(lineResult).some(k => lineResult[k].length > 0)) {
+    Object.keys(lineResult).forEach(k => {
+      result[k] = [...result[k], ...lineResult[k]];
+    });
+  }
+
+  // 去重优化
+  Object.keys(result).forEach(k => {
+    const seen = new Set();
+    result[k] = result[k].filter(slot => {
+      const key = slot.start + slot.end + slot.name;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return slot.start < slot.end && isValidTime(slot.start) && isValidTime(slot.end);
+    });
+    // 按时间排序
+    result[k].sort((a, b) => a.start.localeCompare(b.start));
+  });
+
+  return result;
+}
+
+// 表格模式解析（针对用户提供的课表格式）
+function parseTableSchedule(lines) {
+  const result = { 1:[], 2:[], 3:[], 4:[], 5:[], 6:[], 0:[] };
+  const dayMap = { '一':1,'二':2,'三':3,'四':4,'五':5,'六':6,'日':0,'天':0 };
+  
+  // 预定义节次时间映射（常见大学课表）
+  const periodTimes = {
+    '1': { start: '08:00', end: '08:45' },
+    '2': { start: '08:50', end: '09:35' },
+    '3': { start: '09:50', end: '10:35' },
+    '4': { start: '10:40', end: '11:25' },
+    '5': { start: '11:30', end: '12:15' },
+    '6': { start: '14:00', end: '14:45' },
+    '7': { start: '14:50', end: '15:35' },
+    '8': { start: '15:50', end: '16:35' },
+    '9': { start: '16:40', end: '17:25' },
+    '10': { start: '17:30', end: '18:15' },
+    '11': { start: '19:00', end: '19:45' },
+    '12': { start: '19:50', end: '20:35' },
+    '13': { start: '20:40', end: '21:25' },
+  };
+
+  // 步骤1：找到星期标题行
+  let weekHeaderIndex = -1;
+  for (let i = 0; i < Math.min(5, lines.length); i++) {
+    if (/星期一|星期二|星期三|星期四|星期五|星期六|星期日/.test(lines[i])) {
+      weekHeaderIndex = i;
+      break;
+    }
+  }
+
+  // 步骤2：提取时间-节次映射
+  const timePeriodMap = {};
+  let currentPeriod = '';
+  
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    
+    // 匹配节次："1" 或 "节次"
+    const periodMatch = line.match(/^(节次\s*)?(\d{1,2})$/);
+    if (periodMatch) {
+      currentPeriod = periodMatch[2];
+    }
+    
+    // 匹配时间范围：08:00-08:45
+    const timeMatch = line.match(/(\d{1,2})[:：](\d{2})\s*[-~–—]\s*(\d{1,2})[:：](\d{2})/);
+    if (timeMatch && currentPeriod) {
+      timePeriodMap[currentPeriod] = {
+        start: `${timeMatch[1].padStart(2, '0')}:${timeMatch[2]}`,
+        end: `${timeMatch[3].padStart(2, '0')}:${timeMatch[4]}`
+      };
+    }
+  }
+
+  // 如果没从文本提取到时间映射，使用预定义的
+  if (Object.keys(timePeriodMap).length === 0) {
+    Object.keys(periodTimes).forEach(p => {
+      timePeriodMap[p] = periodTimes[p];
+    });
+  }
+
+  // 步骤3：解析课程信息
+  for (let i = weekHeaderIndex + 1; i < lines.length; i++) {
+    const line = lines[i];
+    
+    // 跳过空行和纯时间行
+    if (!line || /^\d{1,2}[:：]\d{2}\s*[-~–—]\s*\d{1,2}[:：]\d{2}$/.test(line)) continue;
+    
+    // 匹配节次范围："1-2节" 或 "1-2"
+    const periodRangeMatch = line.match(/(\d{1,2})[-~–—](\d{1,2})\s*节?/);
+    
+    // 提取课程名和地点
+    const courseInfo = extractCourseInfo(line);
+    if (!courseInfo.name) continue;
+    
+    // 确定星期（从列位置推断）
+    const days = inferDaysFromWeekHeader(line, lines, weekHeaderIndex);
+    
+    // 根据节次范围生成时间段
+    if (periodRangeMatch) {
+      const startPeriod = parseInt(periodRangeMatch[1]);
+      const endPeriod = parseInt(periodRangeMatch[2]);
+      
+      for (let p = startPeriod; p <= endPeriod; p++) {
+        const periodKey = p.toString();
+        if (timePeriodMap[periodKey]) {
+          days.forEach(d => {
+            if (d >= 0 && d <= 6) {
+              result[d].push({
+                start: timePeriodMap[periodKey].start,
+                end: timePeriodMap[periodKey].end,
+                name: courseInfo.name,
+                location: courseInfo.location
+              });
+            }
+          });
+        }
+      }
+    } else {
+      // 如果没有节次范围，尝试从上下文获取当前节次
+      const periodMatch = line.match(/(\d{1,2})\s*节?/);
+      if (periodMatch && timePeriodMap[periodMatch[1]]) {
+        days.forEach(d => {
+          if (d >= 0 && d <= 6) {
+            result[d].push({
+              start: timePeriodMap[periodMatch[1]].start,
+              end: timePeriodMap[periodMatch[1]].end,
+              name: courseInfo.name,
+              location: courseInfo.location
+            });
+          }
+        });
+      }
+    }
+  }
+
+  return result;
+}
+
+// 传统行模式解析
+function parseLineSchedule(lines) {
+  const result = { 1:[], 2:[], 3:[], 4:[], 5:[], 6:[], 0:[] };
+  const dayMap = { '一':1,'二':2,'三':3,'四':4,'五':5,'六':6,'日':0,'天':0 };
+  
+  const allSlots = [];
+  
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i];
+    
+    // 增强版时间匹配
+    const timeMatches = extractTimeRanges(line);
+    if (!timeMatches.length) continue;
+
+    // 提取课程名称
+    const courseInfo = extractCourseInfo(line);
+    let name = courseInfo.name || '课程';
+    if (name.length > 20) name = name.slice(0, 20);
+
+    // 匹配星期
+    const dayInfo = extractDayInfo(line, i, lines);
+
+    timeMatches.forEach(t => {
+      allSlots.push({
+        start: t.start,
+        end: t.end,
+        name,
+        days: dayInfo.days
+      });
+    });
+  }
+
+  allSlots.forEach(slot => {
+    slot.days.forEach(d => {
+      if (d >= 0 && d <= 6) {
+        result[d].push({
+          start: slot.start,
+          end: slot.end,
+          name: slot.name
+        });
+      }
+    });
+  });
+
+  return result;
+}
+
+// 提取课程信息（名称和地点）
+function extractCourseInfo(line) {
+  let name = line;
+  let location = '';
+  
+  // 移除时间相关内容
+  name = name.replace(/\d{1,2}[:：点时]\d{2}\s*[-~–—]\s*\d{1,2}[:：点时]\d{2}/g, '');
+  
+  // 移除节次信息
+  name = name.replace(/(\d{1,2})\s*[-~–—]\s*(\d{1,2})\s*节?/g, '');
+  name = name.replace(/(\d{1,2})\s*节/g, '');
+  
+  // 移除星期信息
+  name = name.replace(/[周星期][一二三四五六日天](?:至|到[-~–—][一二三四五六日天])?/g, '');
+  
+  // 移除时间段描述
+  name = name.replace(/上午|下午|晚上|中午|早上/g, '');
+  
+  // 提取地点（通常包含"楼"、"院"、"馆"、"室"、"场"等）
+  const locationPattern = /([\u4e00-\u9fa5]+[楼院校馆室场]-?\d{1,4})/;
+  const locationMatch = name.match(locationPattern);
+  if (locationMatch) {
+    location = locationMatch[1];
+    name = name.replace(locationMatch[1], '').trim();
+  }
+  
+  // 清理多余字符
+  name = name.replace(/\d+/g, '').replace(/\s+/g, '').trim();
+  
+  return { name: name || '', location };
+}
+
+// 从星期标题行推断课程所在列
+function inferDaysFromWeekHeader(line, lines, headerIndex) {
+  if (headerIndex < 0) return [1, 2, 3, 4, 5];
+  
+  const headerLine = lines[headerIndex];
+  const dayMap = { '一':1,'二':2,'三':3,'四':4,'五':5,'六':6,'日':0,'天':0 };
+  
+  // 查找星期标题位置
+  const weekPattern = /周([一二三四五六日])/g;
+  let match;
+  const positions = [];
+  
+  while ((match = weekPattern.exec(headerLine)) !== null) {
+    positions.push({ day: dayMap[match[1]], index: match.index });
+  }
+  
+  if (positions.length === 0) return [1, 2, 3, 4, 5];
+  
+  // 简单策略：根据行长度分配到最可能的列
+  // 如果课程名包含星期信息，直接使用
+  const dayMatch = line.match(/[周星期]([一二三四五六日天])/);
+  if (dayMatch) {
+    return [dayMap[dayMatch[1]]];
+  }
+  
+  // 默认返回所有工作日
+  return [1, 2, 3, 4, 5];
+}
+
+// 提取时间范围（增强版）
+function extractTimeRanges(line) {
+  const results = [];
+  
+  // 支持多种时间格式
+  const patterns = [
+    // HH:MM-HH:MM 标准格式
+    /(\d{1,2})[:：](\d{2})\s*[-~–—]\s*(\d{1,2})[:：](\d{2})/g,
+    // HH点MM-HH点MM
+    /(\d{1,2})[点时](\d{2})\s*[-~–—]\s*(\d{1,2})[点时](\d{2})/g,
+    // 纯数字格式如 0800-0940
+    /(\d{2})(\d{2})\s*[-~–—]\s*(\d{2})(\d{2})/g
+  ];
+
+  for (const pattern of patterns) {
+    const matches = [...line.matchAll(pattern)];
+    matches.forEach(m => {
+      const start = `${m[1].padStart(2, '0')}:${m[2]}`;
+      const end = `${m[3].padStart(2, '0')}:${m[4]}`;
+      if (isValidTime(start) && isValidTime(end)) {
+        results.push({ start, end });
+      }
+    });
+  }
+
+  return results;
+}
+
+// 提取课程名称
+function extractCourseName(line) {
+  return line
+    .replace(/\d{1,2}[:：点时]\d{2}\s*[-~–—]\s*\d{1,2}[:：点时]\d{2}/g, '')
+    .replace(/[周星期][一二三四五六日天](?:至|到[-~–—][一二三四五六日天])?/g, '')
+    .replace(/上午|下午|晚上|中午|早上|第[一二三四五六七八九十]+节/g, '')
+    .replace(/\d+/g, '') // 去除纯数字
+    .replace(/\s+/g, '')
+    .trim();
+}
+
+// 提取星期信息（增强版）
+function extractDayInfo(line, lineIndex, allLines) {
+  const dayMap = { '一':1,'二':2,'三':3,'四':4,'五':5,'六':6,'日':0,'天':0 };
+  const days = [];
+
+  // 优先从本行匹配
+  const rangeMatch = line.match(/[周星期]([一二三四五六日天])(?:至|到|[-~–—])([一二三四五六日天])/);
+  if (rangeMatch) {
+    const startDay = dayMap[rangeMatch[1]];
+    const endDay = dayMap[rangeMatch[2]];
+    if (startDay !== undefined && endDay !== undefined) {
+      const s = Math.min(startDay, endDay);
+      const e = Math.max(startDay, endDay);
+      for (let d = s; d <= e; d++) {
+        days.push(d);
+      }
+      return { days };
+    }
+  }
+
+  // 匹配单个星期
+  const dayMatches = [...line.matchAll(/[周星期]([一二三四五六日天])/g)];
+  if (dayMatches.length > 0) {
+    dayMatches.forEach(dm => {
+      const day = dayMap[dm[1]];
+      if (day !== undefined && !days.includes(day)) {
+        days.push(day);
+      }
+    });
+    return { days };
+  }
+
+  // 从上下文推断（课表通常是按列排列的）
+  return { days: inferDaysFromPosition(lineIndex, allLines) };
+}
+
+// 从位置推断星期（课表布局）
+function inferDaysFromPosition(lineIndex, allLines) {
+  // 分析课表结构：找到星期标题行
+  for (let i = 0; i < Math.min(5, allLines.length); i++) {
+    const headerLine = allLines[i];
+    if (headerLine.includes('周一') || headerLine.includes('星期二') || /^周[一二三四五六日]/.test(headerLine)) {
+      // 找到星期标题的位置
+      const weekPattern = /周([一二三四五六日])/g;
+      let match;
+      const positions = [];
+      while ((match = weekPattern.exec(headerLine)) !== null) {
+        positions.push({ day: match[1], index: match.index });
+      }
+      
+      // 根据行内容长度推断所在列
+      if (positions.length > 1) {
+        // 简单策略：假设课程按列对齐
+        // 如果无法精确匹配，返回所有工作日
+        return [1, 2, 3, 4, 5];
+      }
+    }
+  }
+  
+  // 默认返回工作日
+  return [1, 2, 3, 4, 5];
+}
+
+// 检查时间是否有效
+function isValidTime(timeStr) {
+  const [h, m] = timeStr.split(':').map(Number);
+  return h >= 0 && h <= 24 && m >= 0 && m < 60;
+}
+
+// 检查字符串是否包含时间模式
+function hasTimePattern(str) {
+  return /\d{1,2}[:：点时]\d{2}\s*[-~–—]\s*\d{1,2}[:：点时]\d{2}/.test(str);
+}
+
+// 带编辑功能的渲染（失败兜底）
+function renderOcrResultWithEdit(text) {
+  const area = document.getElementById('ocrResultArea');
+  
+  area.innerHTML = `
+    <div style="font-size:12px;font-weight:500;color:#E24B4A;margin-bottom:7px">⚠️ 未能自动识别课表</div>
+    <div style="font-size:11px;color:#888780;margin-bottom:8px">以下是识别到的原始文本，你可以手动录入课表：</div>
+    <div class="ocr-result" style="max-height:150px">${esc(text || '(无内容)')}</div>
+    <div class="ocr-actions">
+      <button class="btn-ghost" onclick="discardOcr();handleOcrFile(document.getElementById('ocrInput'))">重新识别</button>
+      <button class="btn-primary" style="flex:2" onclick="switchTab('timetable')">✓ 手动录入课表</button>
+    </div>
+  `;
+}
+
+// ============================================================
 // 渲染识别结果
+// ============================================================
+
 function renderOcrResult(schedule) {
   const area = document.getElementById('ocrResultArea');
   const dayLabels = { 0:'周日',1:'周一',2:'周二',3:'周三',4:'周四',5:'周五',6:'周六' };
@@ -1008,6 +1663,383 @@ function discardOcr() {
   if (input) input.value = '';
 }
 
+// ============================================================
+// Excel课表导入功能
+// ============================================================
+let parsedExcelSchedule = null;
+
+// 处理Excel文件上传
+function handleExcelFile(input) {
+  const file = input.files[0];
+  if (!file) return;
+  
+  // 检查文件类型
+  const ext = file.name.split('.').pop().toLowerCase();
+  if (!['xlsx', 'xls', 'csv'].includes(ext)) {
+    toast('不支持的文件格式，请上传Excel文件');
+    return;
+  }
+  
+  // 检查文件大小限制
+  if (file.size > 10 * 1024 * 1024) {
+    toast('文件过大，请选择小于10MB的文件');
+    return;
+  }
+  
+  // 检查SheetJS是否加载
+  if (typeof XLSX === 'undefined') {
+    toast('Excel解析引擎加载失败，请刷新页面重试');
+    return;
+  }
+  
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    try {
+      parseExcelFile(e.target.result, file.name);
+    } catch (err) {
+      console.error('Excel解析错误:', err);
+      toast('文件解析失败，请确保是有效的Excel文件');
+    }
+  };
+  reader.onerror = function() {
+    toast('文件读取失败');
+  };
+  
+  if (ext === 'csv') {
+    reader.readAsText(file, 'UTF-8');
+  } else {
+    reader.readAsArrayBuffer(file);
+  }
+}
+
+// 解析Excel文件
+function parseExcelFile(data, fileName) {
+  const resultArea = document.getElementById('excelResultArea');
+  
+  try {
+    let workbook;
+    if (typeof data === 'string') {
+      // CSV文件
+      workbook = XLSX.read(data, { type: 'string' });
+    } else {
+      // XLSX/XLS文件
+      workbook = XLSX.read(data, { type: 'array' });
+    }
+    
+    // 获取第一个工作表
+    const sheetName = workbook.SheetNames[0];
+    const worksheet = workbook.Sheets[sheetName];
+    
+    // 转换为JSON
+    const jsonData = XLSX.utils.sheet_to_json(worksheet, {
+      header: 1,
+      blankrows: false
+    });
+    
+    // 解析课表数据
+    parsedExcelSchedule = parseExcelScheduleData(jsonData);
+    
+    // 显示解析结果
+    if (parsedExcelSchedule && Object.keys(parsedExcelSchedule).some(k => parsedExcelSchedule[k].length > 0)) {
+      renderExcelResult(parsedExcelSchedule);
+      toast('Excel课表解析成功！');
+    } else {
+      // 显示原始数据让用户检查
+      resultArea.innerHTML = `
+        <div style="font-size:12px;font-weight:500;color:#E24B4A;margin-bottom:7px">⚠️ 未能识别课表数据</div>
+        <div style="font-size:11px;color:#888780;margin-bottom:8px">请确保Excel包含正确的课表格式（星期、时间、课程名）</div>
+        <div style="font-size:11px;color:#5F5E5A;margin-bottom:8px">检测到的数据预览：</div>
+        <div class="ocr-result" style="max-height:150px;">${formatExcelPreview(jsonData)}</div>
+        <div class="ocr-actions">
+          <button class="btn-ghost" onclick="discardExcel()">关闭</button>
+          <button class="btn-primary" style="flex:2" onclick="switchTab('timetable')">手动录入</button>
+        </div>
+      `;
+      toast('未能自动识别课表格式，请检查文件内容');
+    }
+  } catch (err) {
+    console.error('Excel解析异常:', err);
+    resultArea.innerHTML = `
+      <div style="font-size:12px;font-weight:500;color:#E24B4A;margin-bottom:7px">⚠️ 解析失败：${err.message}</div>
+      <div class="ocr-actions">
+        <button class="btn-ghost" onclick="discardExcel()">关闭</button>
+        <button class="btn-primary" style="flex:2" onclick="switchTab('timetable')">手动录入</button>
+      </div>
+    `;
+    toast('解析失败，请重试');
+  }
+}
+
+// 解析Excel课表数据
+function parseExcelScheduleData(jsonData) {
+  const result = { 1:[], 2:[], 3:[], 4:[], 5:[], 6:[], 0:[] };
+  const dayMap = { 
+    '一':1, '二':2, '三':3, '四':4, '五':5, '六':6, '日':0, '天':0,
+    '周一':1, '周二':2, '周三':3, '周四':4, '周五':5, '周六':6, '周日':0,
+    '星期':1, '星期二':2, '星期三':3, '星期四':4, '星期五':5, '星期六':6, '星期日':0,
+    'Monday':1, 'Tuesday':2, 'Wednesday':3, 'Thursday':4, 'Friday':5, 'Saturday':6, 'Sunday':0
+  };
+  
+  // 预定义节次时间映射
+  const periodTimes = {
+    '1': { start: '08:00', end: '08:45' },
+    '2': { start: '08:50', end: '09:35' },
+    '3': { start: '09:50', end: '10:35' },
+    '4': { start: '10:40', end: '11:25' },
+    '5': { start: '11:30', end: '12:15' },
+    '6': { start: '14:00', end: '14:45' },
+    '7': { start: '14:50', end: '15:35' },
+    '8': { start: '15:50', end: '16:35' },
+    '9': { start: '16:40', end: '17:25' },
+    '10': { start: '17:30', end: '18:15' },
+    '11': { start: '19:00', end: '19:45' },
+    '12': { start: '19:50', end: '20:35' },
+    '13': { start: '20:40', end: '21:25' },
+  };
+  
+  // 找到星期标题行
+  let headerRowIndex = -1;
+  let dayColumns = {}; // { dayIndex: columnIndex }
+  
+  for (let i = 0; i < Math.min(5, jsonData.length); i++) {
+    const row = jsonData[i];
+    if (!row || !Array.isArray(row)) continue;
+    
+    for (let j = 0; j < row.length; j++) {
+      const cell = String(row[j] || '').trim();
+      if (!cell) continue;
+      
+      // 查找星期
+      for (const [dayStr, dayNum] of Object.entries(dayMap)) {
+        if (cell.includes(dayStr)) {
+          if (headerRowIndex === -1) headerRowIndex = i;
+          dayColumns[dayNum] = j;
+          break;
+        }
+      }
+    }
+  }
+  
+  // 如果没找到星期标题，尝试其他策略
+  if (headerRowIndex === -1) {
+    // 默认假设第1行为标题，第1列为时间/节次，第2-6列为周一到周五
+    if (jsonData.length > 1 && jsonData[0] && jsonData[0].length >= 6) {
+      headerRowIndex = 0;
+      dayColumns = { 1: 1, 2: 2, 3: 3, 4: 4, 5: 5 };
+    } else {
+      return parseExcelAsText(jsonData);
+    }
+  }
+  
+  // 提取时间-节次映射
+  const timePeriodMap = {};
+  
+  for (let i = headerRowIndex + 1; i < jsonData.length; i++) {
+    const row = jsonData[i];
+    if (!row || !Array.isArray(row) || row.length === 0) continue;
+    
+    const firstCell = String(row[0] || '').trim();
+    if (!firstCell) continue;
+    
+    // 尝试匹配时间范围
+    const timeMatch = firstCell.match(/(\d{1,2})[:：](\d{2})\s*[-~–—]\s*(\d{1,2})[:：](\d{2})/);
+    if (timeMatch) {
+      const periodKey = Object.keys(timePeriodMap).length + 1 + '';
+      timePeriodMap[periodKey] = {
+        start: `${timeMatch[1].padStart(2, '0')}:${timeMatch[2]}`,
+        end: `${timeMatch[3].padStart(2, '0')}:${timeMatch[4]}`
+      };
+      continue;
+    }
+    
+    // 尝试匹配节次
+    const periodMatch = firstCell.match(/(\d{1,2})\s*节?/);
+    if (periodMatch) {
+      const periodKey = periodMatch[1];
+      if (!timePeriodMap[periodKey] && periodTimes[periodKey]) {
+        timePeriodMap[periodKey] = periodTimes[periodKey];
+      }
+    }
+  }
+  
+  // 如果没提取到时间映射，使用预定义的
+  if (Object.keys(timePeriodMap).length === 0) {
+    Object.keys(periodTimes).forEach(p => {
+      timePeriodMap[p] = periodTimes[p];
+    });
+  }
+  
+  // 解析课程数据
+  for (let i = headerRowIndex + 1; i < jsonData.length; i++) {
+    const row = jsonData[i];
+    if (!row || !Array.isArray(row)) continue;
+    
+    const firstCell = String(row[0] || '').trim();
+    if (!firstCell) continue;
+    
+    // 获取当前行的时间段
+    let currentPeriodKey = '';
+    const periodMatch = firstCell.match(/(\d{1,2})\s*节?/);
+    if (periodMatch) {
+      currentPeriodKey = periodMatch[1];
+    } else {
+      // 按行号推断节次
+      currentPeriodKey = (i - headerRowIndex) + '';
+    }
+    
+    const timeSlot = timePeriodMap[currentPeriodKey];
+    if (!timeSlot) continue;
+    
+    // 遍历各列提取课程
+    for (const [dayNum, colIndex] of Object.entries(dayColumns)) {
+      const cell = String(row[colIndex] || '').trim();
+      if (!cell || cell === '-' || cell === '无' || cell === '/') continue;
+      
+      // 提取课程名和地点
+      const courseInfo = parseCourseCell(cell);
+      if (!courseInfo.name) continue;
+      
+      result[dayNum].push({
+        start: timeSlot.start,
+        end: timeSlot.end,
+        name: courseInfo.name,
+        location: courseInfo.location
+      });
+    }
+  }
+  
+  // 去重
+  Object.keys(result).forEach(k => {
+    const seen = new Set();
+    result[k] = result[k].filter(slot => {
+      const key = slot.start + slot.end + slot.name;
+      if (seen.has(key)) return false;
+      seen.add(key);
+      return slot.start < slot.end && isValidTime(slot.start) && isValidTime(slot.end);
+    });
+    result[k].sort((a, b) => a.start.localeCompare(b.start));
+  });
+  
+  return result;
+}
+
+// 作为纯文本解析（备用策略）
+function parseExcelAsText(jsonData) {
+  const result = { 1:[], 2:[], 3:[], 4:[], 5:[], 6:[], 0:[] };
+  
+  // 将表格转换为文本
+  const text = jsonData.map(row => {
+    if (Array.isArray(row)) {
+      return row.map(cell => String(cell || '')).join(' | ');
+    }
+    return '';
+  }).join('\n');
+  
+  // 使用已有的文本解析函数
+  return parseScheduleTextEnhanced(text);
+}
+
+// 解析课程单元格内容
+function parseCourseCell(cell) {
+  let name = cell;
+  let location = '';
+  
+  // 提取地点（通常包含"楼"、"院"、"馆"、"室"、"场"等）
+  const locationPattern = /([\u4e00-\u9fa5]+[楼院校馆室场]-?\d{1,4})/;
+  const locationMatch = name.match(locationPattern);
+  if (locationMatch) {
+    location = locationMatch[1];
+    name = name.replace(locationMatch[1], '').trim();
+  }
+  
+  // 清理节次信息
+  name = name.replace(/(\d{1,2})\s*[-~–—]\s*(\d{1,2})\s*节?/g, '');
+  name = name.replace(/(\d{1,2})\s*节/g, '');
+  
+  // 清理多余字符
+  name = name.replace(/[\r\n]+/g, '').replace(/\s+/g, '').trim();
+  
+  return { name: name || '', location };
+}
+
+// 格式化Excel预览
+function formatExcelPreview(jsonData) {
+  return jsonData.slice(0, 10).map((row, i) => {
+    if (Array.isArray(row)) {
+      return `${i + 1}. ${row.map(cell => String(cell || '').slice(0, 20)).join(' | ')}`;
+    }
+    return '';
+  }).join('\n');
+}
+
+// 渲染Excel解析结果
+function renderExcelResult(schedule) {
+  const area = document.getElementById('excelResultArea');
+  const dayLabels = { 0:'周日',1:'周一',2:'周二',3:'周三',4:'周四',5:'周五',6:'周六' };
+  const dayColors = { 0:'#f5f5f0',1:'#EEEDFE',2:'#E6F1FB',3:'#FAEEDA',4:'#E1F5EE',5:'#FBEAF0',6:'#f5f5f0' };
+  const dayTextColors = { 0:'#888780',1:'#534AB7',2:'#185FA5',3:'#854F0B',4:'#1D9E75',5:'#993556',6:'#888780' };
+
+  let html = '';
+  let hasAny = false;
+  
+  [1,2,3,4,5,6,0].forEach(d => {
+    const slots = schedule[d] || [];
+    if (slots.length === 0) return;
+    hasAny = true;
+    html += `<div class="ocr-day-result">
+      <div class="odr-header">
+        <div class="odr-day-tag" style="background:${dayColors[d]};color:${dayTextColors[d]}">${dayLabels[d]}</div>
+        <span style="font-size:11px;color:#888780">${slots.length}节课</span>
+      </div>
+      <div style="margin-top:6px">
+        ${slots.map(s => `
+          <div class="odr-slot" style="margin-bottom:4px">
+            <span style="color:#5F5E5A;font-size:11px">${s.start}-${s.end}</span>
+            <span class="odr-slot-name">${esc(s.name)}</span>
+            ${s.location ? `<span style="font-size:10px;color:#B4B2A9">@${s.location}</span>` : ''}
+          </div>
+        `).join('')}
+      </div>
+    </div>`;
+  });
+
+  if (!hasAny) {
+    html = '<div class="ocr-empty">未识别到课表数据</div>';
+  }
+
+  html += `
+    <div class="ocr-actions" style="margin-top:10px">
+      <button class="btn-ghost" onclick="discardExcel()">重新上传</button>
+      <button class="btn-primary" style="flex:2" onclick="importExcelSchedule()">✓ 一键导入课表</button>
+    </div>
+  `;
+
+  area.innerHTML = html;
+}
+
+// 导入Excel结果到课表
+function importExcelSchedule() {
+  if (!parsedExcelSchedule) return;
+  
+  Object.keys(parsedExcelSchedule).forEach(day => {
+    const slots = parsedExcelSchedule[day];
+    if (!slots || !slots.length) return;
+    timetable[day] = slots.filter(s => s.start && s.end && s.start < s.end);
+  });
+  
+  renderTimetable();
+  discardExcel();
+  toast('Excel课表已导入！');
+}
+
+// 放弃本次Excel导入
+function discardExcel() {
+  document.getElementById('excelResultArea').innerHTML = '';
+  parsedExcelSchedule = null;
+  const input = document.getElementById('excelInput');
+  if (input) input.value = '';
+}
+
 function addTask() {
   const name = document.getElementById('iName').value.trim();
   if (!name) { toast('请输入任务名称'); return; }
@@ -1018,26 +2050,33 @@ function addTask() {
   const from = document.getElementById('iFrom').value;
   const to   = document.getElementById('iTo').value;
   if (!from||!to||from>to) { toast('日期范围有误'); return; }
+  const customSubject = selectedSubject === 'custom' ? document.getElementById('iCustomSubject').value.trim() : '';
+  const customUnit    = selectedUnit === 'custom' ? document.getElementById('iCustomUnit').value.trim() : '';
+  const customRate    = selectedUnit === 'custom' ? (parseFloat(document.getElementById('iCustomRate').value)||30) : 0;
+  if (selectedSubject === 'custom' && !customSubject) { toast('请输入自定义类型名'); return; }
+  if (selectedUnit === 'custom' && !customUnit) { toast('请输入自定义单位名'); return; }
   tasks.push({ id:Date.now(), name, subject:selectedSubject, unit:selectedUnit, total, startProgress:start,
-    remaining:total-start, from, to, priority:selectedPriority, note:document.getElementById('iNote').value.trim() });
+    remaining:total-start, from, to, priority:selectedPriority, note:document.getElementById('iNote').value.trim(),
+    ...(customSubject?{customSubject}:{}), ...(customUnit?{customUnit,customRate}:{}) });
   document.getElementById('iName').value=''; document.getElementById('iNote').value='';
   document.getElementById('iTotal').value='200'; document.getElementById('iStart').value='0';
   renderTaskList();
+  saveAppState();
   toast('任务已添加');
 }
-function delTask(id) { tasks=tasks.filter(t=>t.id!==id); renderTaskList(); toast('已删除'); }
+function delTask(id) { tasks=tasks.filter(t=>t.id!==id); renderTaskList(); saveAppState(); toast('已删除'); }
 function renderTaskList() {
   const el = document.getElementById('taskListEl');
   document.getElementById('taskBadge').textContent = tasks.length ? ` (${tasks.length})` : '';
   if (!tasks.length) { el.innerHTML='<div style="text-align:center;padding:28px 0;color:#B4B2A9;font-size:12px">还没有任务</div>'; return; }
   el.innerHTML = tasks.map(t => {
     const pct = Math.round(t.startProgress/t.total*100);
-    const color = SUBJECT_COLORS[t.subject]||'#534AB7';
+    const color = subjectColor(t);
     return `<div class="task-card"><div class="tc-header"><span class="tc-name">${esc(t.name)}</span>
       <button class="btn-danger-sm" onclick="delTask(${t.id})">×</button></div>
-      <div class="tc-tags"><span class="tag tag-s">${SUBJECT_ICONS[t.subject]||''} ${SUBJECT_LABELS[t.subject]||t.subject}</span>
+      <div class="tc-tags"><span class="tag tag-s">${subjectIcon(t)} ${subjectLabel(t)}</span>
         <span class="tag tag-${{high:'h',medium:'m',low:'l'}[t.priority]}">${{high:'高优先',medium:'中优先',low:'低优先'}[t.priority]}</span></div>
-      <div class="tc-meta">${t.from} → ${t.to} · 剩 ${t.remaining} ${UNIT_LABELS[t.unit]}</div>
+      <div class="tc-meta">${t.from} → ${t.to} · 剩 ${t.remaining} ${unitLabel(t)}</div>
       <div style="display:flex;justify-content:space-between;font-size:10px;color:#B4B2A9;margin-top:5px"><span>${t.startProgress}/${t.total}</span><span>${pct}%</span></div>
       <div class="pbar-bg"><div class="pbar-fill" style="width:${pct}%;background:${color}"></div></div></div>`;
   }).join('');
@@ -1136,8 +2175,8 @@ function generate() {
     return a.to<b.to?-1:1;
   });
 
-  const RATES = { page:3, chapter:45, hour:60, video:25 };
-  function unitToMins(t,amt){ return amt*(RATES[t.unit]||30); }
+  const RATES = { page:3, chapter:45, hour:60, video:25, problem:5 };
+  function unitToMins(t,amt){ const r=RATES[t.unit]; return amt*(r!==undefined?r:(t.customRate||30)); }
 
   const taskState={};
   sorted.forEach(t=>{
@@ -1170,78 +2209,72 @@ function generate() {
       }
     });
 
-    // 将任务依次填入学习块
+    // 时间片轮转分配：每轮每个任务分配一个时间片（≤半个专注时段），确保多任务共享学习块
+    const timeSliceCap = Math.max(30, Math.ceil(settings.focusLen * 60 / 2));
     let blockIdx = 0;
-    sorted.forEach(t=>{
-      const state = taskState[t.id];
-      if(state.remainMins<=0) return;
-      if(date<t.from||date>t.to) return;
-      if(dayBudget<=0) return;
+    let allDone = false;
+    while (!allDone && dayBudget >= 10 && blockIdx < studyBlocks.length) {
+      allDone = true;
+      let allocated = false; // 跟踪本轮是否有实际分配，防止死循环
+      for (const t of sorted) {
+        const state = taskState[t.id];
+        if (state.remainMins <= 0) continue;
+        if (date < t.from || date > t.to) continue;
+        if (dayBudget < 10) break; // 预算不足以分配一轮，直接退出
 
-      while(blockIdx < studyBlocks.length && state.remainMins > 0 && dayBudget > 0) {
+        // 跳过已用完的块
+        while (blockIdx < studyBlocks.length && studyBlocks[blockIdx].avail < 10) blockIdx++;
+        if (blockIdx >= studyBlocks.length) break;
+
+        allDone = false;
         const block = studyBlocks[blockIdx];
-        if(block.avail<=0){blockIdx++;continue;}
 
-        const allocMins = Math.min(block.avail, state.remainMins, dayBudget);
-        if(allocMins < 10){blockIdx++;continue;}
+        // 时间片上限避免单任务独占整块，允许多任务穿插
+        const allocMins = Math.min(timeSliceCap, block.avail, state.remainMins, dayBudget);
+        if (allocMins < 10) {
+          // 残余时间太少不值得单独排，直接清零避免反复尝试导致卡死
+          state.remainMins = 0;
+          continue;
+        }
 
+        const rate = unitRate(t);
+        const unitAmt = allocMins / rate;
         const actualEnd = block.start + allocMins;
-        const rate = RATES[t.unit]||30;
-        const unitAmt = allocMins/rate;
 
         dayPlan[date].push({
-          taskId:t.id, mins:allocMins, unitAmt,
-          timeFrom:m2t(block.start), timeTo:m2t(actualEnd), task:t
+          taskId: t.id, mins: allocMins, unitAmt,
+          timeFrom: m2t(block.start), timeTo: m2t(actualEnd), task: t
         });
         state.remainMins -= allocMins;
-        state.scheduled.push({date, mins:allocMins, unitAmt});
+        state.scheduled.push({ date, mins: allocMins, unitAmt });
         dayBudget -= allocMins;
-
-        // 消耗这个块
         block.start += allocMins;
         block.avail -= allocMins;
-        if(block.avail < 10) blockIdx++;
-        break; // 每个任务每轮只占一个块（多任务轮流）
+        if (block.avail < 10) blockIdx++;
+        allocated = true;
       }
-    });
-
-    // 对当天再过一遍（让高优任务多吃剩余时间）
-    sorted.forEach(t=>{
-      const state = taskState[t.id];
-      if(state.remainMins<=0||date<t.from||date>t.to||dayBudget<=0) return;
-      for(let bi=0;bi<studyBlocks.length;bi++){
-        const block=studyBlocks[bi];
-        if(block.avail<10) continue;
-        const allocMins=Math.min(block.avail,state.remainMins,dayBudget);
-        if(allocMins<10) continue;
-        const rate=RATES[t.unit]||30;
-        dayPlan[date].push({taskId:t.id,mins:allocMins,unitAmt:allocMins/rate,
-          timeFrom:m2t(block.start),timeTo:m2t(block.start+allocMins),task:t});
-        state.remainMins-=allocMins;
-        state.scheduled.push({date,mins:allocMins,unitAmt:allocMins/rate});
-        dayBudget-=allocMins;
-        block.start+=allocMins;block.avail-=allocMins;
-        if(state.remainMins<=0) break;
-      }
-    });
+      if (!allocated) break; // 本轮无任何实际分配，强制退出避免死循环
+    }
   });
 
-  // 合并同一任务在同天的相邻条目（简化显示）
+  // 合并同一任务在同天的相邻条目（仅合并紧邻的同任务条目，保留交错顺序）
   allDates.forEach(date=>{
-    const merged={};
-    dayPlan[date].forEach(item=>{
-      const key=item.taskId;
-      if(!merged[key]){merged[key]={...item};}
-      else{
-        merged[key].mins+=item.mins;
-        merged[key].unitAmt+=item.unitAmt;
-        merged[key].timeTo=item.timeTo;
+    const merged = [];
+    dayPlan[date].forEach(item => {
+      const last = merged[merged.length - 1];
+      if (last && last.taskId === item.taskId) {
+        last.mins += item.mins;
+        last.unitAmt += item.unitAmt;
+        last.timeTo = item.timeTo;
+      } else {
+        merged.push({ ...item });
       }
     });
-    dayPlan[date]=Object.values(merged).sort((a,b)=>t2m(a.timeFrom)-t2m(b.timeFrom));
+    dayPlan[date] = merged;
   });
 
   plan={ allDates, planFrom, planTo, dayPlan, taskState, sorted, today, settings };
+  saveAppState();
   renderPlan();
   updateTodayHeader();
   if (currentView !== 'today') {
@@ -1260,11 +2293,85 @@ function getScheduledBefore(taskId, date){
 }
 
 // ============================================================
+// 进度计算辅助函数
+// ============================================================
+function getCumulativePlanned() {
+  if (!plan) return null;
+  const { allDates, dayPlan } = plan;
+  const dates = [...allDates].sort();
+  let cumTotal = 0;
+  const totalPlanned = dates.reduce((s, d) => s + (dayPlan[d] || []).reduce((a, x) => a + x.mins, 0), 0);
+  const result = [];
+  dates.forEach(date => {
+    cumTotal += (dayPlan[date] || []).reduce((a, x) => a + x.mins, 0);
+    result.push({ date, planned: cumTotal, remaining: Math.max(0, totalPlanned - cumTotal), total: totalPlanned });
+  });
+  return result;
+}
+
+function getCumulativeActual() {
+  if (!plan) return null;
+  const { allDates } = plan;
+  const dates = [...allDates].sort();
+  let cumTotal = 0;
+  const result = [];
+  dates.forEach(date => {
+    if (date <= getToday()) {
+      const entry = checkinData[date];
+      if (entry && entry.actualMins) {
+        cumTotal += entry.actualMins;
+      }
+    }
+    result.push({ date, actual: cumTotal });
+  });
+  return result;
+}
+
+function getTaskEstimatedFinish(taskId) {
+  if (!plan || !plan.taskState[taskId]) return null;
+  const state = plan.taskState[taskId];
+  if (state.remainMins <= 0) return '可完成';
+  // 查找计划中该任务最后出现的日期
+  const { allDates, dayPlan } = plan;
+  const sortedDates = [...allDates].sort();
+  let lastDate = null;
+  for (const date of sortedDates) {
+    const items = (dayPlan[date] || []).filter(x => x.taskId === taskId);
+    if (items.length) lastDate = date;
+  }
+  if (!lastDate) return '未排期';
+  // 计算该日之前的累计
+  let before = 0;
+  for (const s of state.scheduled) {
+    if (s.date <= lastDate) before += s.unitAmt;
+  }
+  const pct = Math.round(before / state.totalMins * (state.task.unit === 'hour' ? 60 : 1) * unitRate(state.task));
+  return lastDate;
+}
+
+function getTaskRiskLevel(taskId) {
+  if (!plan || !plan.taskState[taskId]) return 'normal';
+  const state = plan.taskState[taskId];
+  const t = state.task;
+  const today = getToday();
+  if (t.to < today) return state.remainMins <= 0 ? 'good' : 'bad';
+  if (state.remainMins <= 0) return 'good';
+  // 计算已过天数比例 vs 已完成比例
+  const totalDays = (new Date(t.to + 'T00:00:00') - new Date(t.from + 'T00:00:00')) / 86400000 + 1;
+  const elapsedDays = (new Date(today + 'T00:00:00') - new Date(t.from + 'T00:00:00')) / 86400000 + 1;
+  const elapsedRatio = Math.min(1, Math.max(0, elapsedDays / totalDays));
+  const doneRatio = 1 - (state.remainMins / state.totalMins);
+  if (doneRatio >= elapsedRatio * 0.9) return 'good';
+  if (doneRatio >= elapsedRatio * 0.6) return 'warn';
+  return 'bad';
+}
+
+// ============================================================
 // 渲染
 // ============================================================
 function switchView(v){
   currentView=v;
-  ['today','day','overview','gantt'].forEach(k=>{
+  ['today','day','overview','gantt','chart'].forEach(k=>{
     const el = document.getElementById('v'+k[0].toUpperCase()+k.slice(1));
     if (el) el.classList.toggle('active',k===v);
   });
@@ -1275,6 +2382,7 @@ function renderPlan(){
   if(currentView==='today') renderToday();
   else if(currentView==='day') renderDay();
   else if(currentView==='overview') renderOverview();
+  else if(currentView==='chart') renderChartView();
   else renderGantt();
 }
 
@@ -1303,6 +2411,8 @@ function renderToday(){
   const actualMins = todayActualMins;
   const doneRate = plannedMins > 0 ? Math.min(100, Math.round(actualMins / plannedMins * 100)) : 0;
   const streakCount = streak;
+  const doneTaskCount = getTodayDoneCount();
+  const totalTaskCount = plannedItems.length;
 
   html += `<div class="today-summary">
     <div class="ts-card">
@@ -1316,14 +2426,15 @@ function renderToday(){
       <div class="ts-l">实际分钟</div>
     </div>
     <div class="ts-card">
-      <div class="ts-icon">${todayInfo ? '✅' : '📋'}</div>
-      <div class="ts-n" style="color:${todayInfo?'#1D9E75':'#534AB7'}">${todayInfo ? '已打卡' : '待打卡'}</div>
-      <div class="ts-l">${todayInfo ? todayInfo.time : ''}</div>
+      <div class="ts-icon">✅</div>
+      <div class="ts-n" style="color:${doneTaskCount>0&&doneTaskCount>=totalTaskCount?'#1D9E75':'#534AB7'}">${doneTaskCount}/${totalTaskCount || '—'}</div>
+      <div class="ts-l">任务完成</div>
     </div>
   </div>`;
 
   // 今日进度条
   if (plannedMins > 0) {
+    const taskDoneRate = totalTaskCount > 0 ? Math.round(doneTaskCount / totalTaskCount * 100) : 0;
     html += `<div style="background:#fff;border-radius:12px;border:0.5px solid rgba(0,0,0,0.08);padding:14px 15px;margin-bottom:14px">
       <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:7px">
         <span style="color:#5F5E5A">今日学习进度</span>
@@ -1332,10 +2443,18 @@ function renderToday(){
       <div style="height:8px;background:rgba(0,0,0,0.06);border-radius:8px;overflow:hidden;margin-bottom:8px">
         <div style="height:100%;width:${Math.min(100,doneRate)}%;background:linear-gradient(90deg,#534AB7,#7F77DD);border-radius:8px;transition:width 0.4s"></div>
       </div>
-      <div style="display:flex;justify-content:space-between;font-size:11px;color:#888780">
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:#888780;margin-bottom:10px">
         <span>${actualMins < plannedMins ? '还需 ' + (plannedMins - actualMins) + ' 分钟完成计划' : '今日计划已达标！🎉'}</span>
         <span>${doneRate}%</span>
       </div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:7px">
+        <span style="color:#5F5E5A">任务完成度</span>
+        <span style="color:${taskDoneRate===100?'#1D9E75':'#534AB7'};font-weight:500">${doneTaskCount} / ${totalTaskCount} 项</span>
+      </div>
+      <div style="height:8px;background:rgba(0,0,0,0.06);border-radius:8px;overflow:hidden">
+        <div style="height:100%;width:${taskDoneRate}%;background:linear-gradient(90deg,#1D9E75,#48D0A0);border-radius:8px;transition:width 0.4s"></div>
+      </div>
+      ${taskDoneRate === 100 && totalTaskCount > 0 ? '<div style="font-size:11px;color:#1D9E75;text-align:center;margin-top:7px">🎊 全部任务已完成，记得打卡！</div>' : ''}
     </div>`;
   }
 
@@ -1357,7 +2476,10 @@ function renderToday(){
   </div>`;
 
   // 今日计划任务列表
-  html += `<div style="font-size:12px;font-weight:500;color:#5F5E5A;margin-bottom:9px">📋 今日计划</div>`;
+  html += `<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:9px">
+    <span style="font-size:12px;font-weight:500;color:#5F5E5A">📋 今日计划</span>
+    ${totalTaskCount > 0 ? `<span style="font-size:11px;color:#888780">点击任务标记完成，再次点击取消</span>` : ''}
+  </div>`;
 
   if (!plannedItems.length) {
     html += `<div style="background:#fff;border-radius:12px;border:0.5px solid rgba(0,0,0,0.08);padding:20px;text-align:center;color:#B4B2A9;font-size:12px">
@@ -1367,21 +2489,24 @@ function renderToday(){
     html += `<div class="today-plan-list">`;
     plannedItems.forEach(item => {
       const t = item.task;
-      const color = SUBJECT_COLORS[t.subject] || '#534AB7';
-      const icon = SUBJECT_ICONS[t.subject] || '📚';
-      const isDone = todayInfo && todayInfo.checked;
+      const color = subjectColor(t);
+      const icon = subjectIcon(t);
+      const key = today + '_' + t.id;
+      const isDone = !!todayTasksDone[key];
       const unitAmt = item.unitAmt;
       const amtStr = t.unit === 'page' ? `约 ${Math.round(unitAmt)} 页`
         : t.unit === 'chapter' ? `约 ${unitAmt.toFixed(1)} 章`
         : t.unit === 'hour' ? `${(item.mins/60).toFixed(1)} 小时`
+        : t.unit === 'problem' ? `约 ${Math.round(unitAmt)} 题`
+        : t.unit === 'custom' ? `约 ${Math.round(unitAmt)} ${unitLabel(t)}`
         : `约 ${Math.round(unitAmt)} 个视频`;
-      html += `<div class="tp-item" onclick="toggleTaskDone('${t.id}')">
+      html += `<div class="tp-item${isDone?' tp-item-done':''}" onclick="toggleTaskDone('${t.id}')" title="${isDone?'点击取消完成':'点击标记完成'}">
         <div class="tp-check ${isDone ? 'done' : ''}" style="${!isDone ? 'border-color:' + color : ''}">
           ${isDone ? '✓' : ''}
         </div>
-        <div class="tp-icon">${icon}</div>
-        <div class="tp-info">
-          <div class="tp-name">${esc(t.name)}</div>
+        <div class="tp-icon" style="${isDone?'opacity:0.5':'}'}">${icon}</div>
+        <div class="tp-info" style="${isDone?'opacity:0.6':''}">
+          <div class="tp-name" style="${isDone?'text-decoration:line-through;color:#B4B2A9':'color:'+color+';'}">${esc(t.name)}</div>
           <div class="tp-meta">${item.timeFrom}–${item.timeTo} · ${amtStr} · ${(item.mins/60).toFixed(1)}h</div>
         </div>
         <span class="tp-badge ${isDone ? 'done' : 'pending'}">${isDone ? '✓ 完成' : '○ 待完成'}</span>
@@ -1425,12 +2550,23 @@ function updateTodayActual() {
 
 function toggleTaskDone(taskId) {
   const today = getToday();
-  if (checkinData[today]) {
-    // 已有打卡记录，不需要额外操作
-    toast('任务已标记完成！');
+  const key = today + '_' + taskId;
+  const wasDone = !!todayTasksDone[key];
+  if (wasDone) {
+    delete todayTasksDone[key];
+    toast('已取消完成状态');
   } else {
-    toast('先完成今日打卡吧 📌');
+    todayTasksDone[key] = true;
+    toast('✓ 任务已完成！继续加油 🎉');
   }
+  localStorage.setItem('todayTasksDone', JSON.stringify(todayTasksDone));
+  renderToday();
+}
+
+// 获取今日已完成任务数
+function getTodayDoneCount() {
+  const today = getToday();
+  return Object.keys(todayTasksDone).filter(k => k.startsWith(today + '_')).length;
 }
 
 // ---- 日程视图 ----
@@ -1489,13 +2625,15 @@ function renderDay(){
               </div></div>`;
           } else {
             const t=item.task;
-            const color=SUBJECT_COLORS[t.subject]||'#534AB7';
-            const icon=SUBJECT_ICONS[t.subject]||'📚';
+            const color=subjectColor(t);
+            const icon=subjectIcon(t);
             const unitAmt=item.unitAmt;
             const before=getScheduledBefore(t.id,date);
             const amtStr=t.unit==='page'?`第${Math.round(t.startProgress+before)}–${Math.round(t.startProgress+before+unitAmt)}页`
               :t.unit==='chapter'?`约${unitAmt.toFixed(1)}章`
               :t.unit==='hour'?`${(item.mins/60).toFixed(1)}小时`
+              :t.unit==='problem'?`约${Math.round(unitAmt)}题`
+              :t.unit==='custom'?`约${Math.round(unitAmt)}${unitLabel(t)}`
               :`${Math.round(unitAmt)}个视频`;
             const prioStr={high:'🔴高优',medium:'🟡中优',low:'🟢低优'}[t.priority];
             html+=`<div class="day-item">
@@ -1530,25 +2668,29 @@ function renderOverview(){
 
   tasks.forEach(t=>{
     const state=taskState[t.id];
-    const color=SUBJECT_COLORS[t.subject]||'#534AB7';
-    const light=SUBJECT_LIGHT[t.subject]||'#EEEDFE';
-    const icon=SUBJECT_ICONS[t.subject]||'📚';
+    const color=subjectColor(t);
+    const light=subjectLight(t);
+    const icon=subjectIcon(t);
     const schedMins=state.totalMins-state.remainMins;
     const pct=Math.min(100,Math.round(schedMins/state.totalMins*100));
-    const rate={page:3,chapter:45,hour:60,video:25}[t.unit]||30;
+    const rate=unitRate(t);
     const schedUnits=schedMins/rate;
-    const canFinish=state.remainMins<=0;
+    const risk=getTaskRiskLevel(t.id);
+    const riskColor=risk==='good'?'#1D9E75':risk==='warn'?'#EF9F27':'#E24B4A';
+    const riskLabel=risk==='good'?'✓ 进度正常':risk==='warn'?'⚠ 需要加速':'✗ 进度滞后';
+    const estFinish=getTaskEstimatedFinish(t.id);
     const schedDays=state.scheduled.length;
     html+=`<div class="ov-card">
       <div class="ovc-head">
         <div class="ovc-icon" style="background:${light};color:${color}">${icon}</div>
-        <div class="ovc-info"><h3>${esc(t.name)}</h3><p>${SUBJECT_LABELS[t.subject]} · ${t.from} → ${t.to}</p></div>
+        <div class="ovc-info"><h3>${esc(t.name)}</h3><p>${subjectLabel(t)} · ${t.from} → ${t.to}</p></div>
       </div>
       <div style="display:flex;justify-content:space-between;font-size:11px;color:#888780;margin-bottom:3px">
-        <span>计划完成 ${Math.round(schedUnits)} / ${t.remaining} ${UNIT_LABELS[t.unit]}</span>
-        <span style="color:${canFinish?'#1D9E75':'#E24B4A'};font-weight:500">${canFinish?'✓ 可完成':'⚠ 时间不足'}</span>
+        <span>计划完成 ${Math.round(schedUnits)} / ${t.remaining} ${unitLabel(t)}</span>
+        <span style="color:${riskColor};font-weight:500">${riskLabel}</span>
       </div>
-      <div class="ovc-pbar-bg"><div class="ovc-pbar-fill" style="width:${pct}%;background:${color}"></div></div>
+      <div class="ovc-pbar-bg"><div class="ovc-pbar-fill" style="width:${pct}%;background:${riskColor}"></div></div>
+      <div style="font-size:10px;color:#B4B2A9;margin-top:3px">预计完成: ${estFinish||'--'} · 已排${schedDays}天</div>
       <div class="ovc-stats">
         <div class="ovc-stat"><div class="n">${schedDays}</div><div class="l">学习天数</div></div>
         <div class="ovc-stat"><div class="n">${(schedMins/60).toFixed(1)}h</div><div class="l">计划学时</div></div>
@@ -1561,41 +2703,298 @@ function renderOverview(){
   document.getElementById('mainBody').innerHTML=html;
 }
 
-// ---- 甘特图 ----
+// ---- 甘特图（增强版） ----
 function renderGantt(){
-  const{allDates,dayPlan,today}=plan;
-  let html=`<div class="gantt-wrap"><div class="gantt-head">
+  const { allDates, dayPlan, today } = plan;
+  if (!allDates.length) return;
+
+  // 计算每日总学习量用于强度色
+  const dailyTotals = {};
+  let totalAllMins = 0;
+  allDates.forEach(date => {
+    const mins = (dayPlan[date] || []).reduce((s, x) => s + x.mins, 0);
+    dailyTotals[date] = mins;
+    totalAllMins += mins;
+  });
+  const avgMins = totalAllMins / Math.max(1, allDates.filter(d => isStudyDay(d)).length);
+  const todayIdx = allDates.indexOf(today);
+
+  // 表头
+  let html = `<div class="gantt-wrap"><div class="gantt-head">
     <div class="gantt-nc">学习任务</div><div class="gantt-dr">`;
-  allDates.forEach(date=>{
-    const dd=new Date(date+'T00:00:00');
-    const isToday=date===today,we=isWeekend(date),noStudy=!isStudyDay(date);
-    html+=`<div class="gantt-dc ${isToday?'tc':noStudy?'hc':we?'wec':''}">${dd.getDate()}<br>${DAY_NAMES_SHORT[dd.getDay()]}</div>`;
+  allDates.forEach((date, idx) => {
+    const dd = new Date(date + 'T00:00:00');
+    const isToday = date === today, we = isWeekend(date), noStudy = !isStudyDay(date);
+    html += `<div class="gantt-dc ${isToday ? 'tc' : noStudy ? 'hc' : we ? 'wec' : ''}">${dd.getDate()}<br>${DAY_NAMES_SHORT[dd.getDay()]}</div>`;
   });
-  html+=`</div></div><div>`;
-  tasks.forEach(t=>{
-    const color=SUBJECT_COLORS[t.subject]||'#534AB7';
-    const light=SUBJECT_LIGHT[t.subject]||'#EEEDFE';
-    const icon=SUBJECT_ICONS[t.subject]||'📚';
-    const state=plan.taskState[t.id];
-    const pct=Math.min(100,Math.round((state.totalMins-state.remainMins)/state.totalMins*100));
-    html+=`<div class="gantt-row"><div class="gantt-rn">
+  html += `</div></div><div class="gantt-scroll"><div class="gantt-row-wrap" style="position:relative;min-width:${allDates.length * 36}px">`;
+
+  // Today marker line
+  if (todayIdx >= 0) {
+    const todayLeft = 155 + todayIdx * 36 + 18;
+    html += `<div class="gantt-today-marker" style="left:${todayLeft}px"></div>`;
+  }
+
+  // 任务行
+  tasks.forEach(t => {
+    const color = subjectColor(t);
+    const light = subjectLight(t);
+    const icon = subjectIcon(t);
+    const state = plan.taskState[t.id];
+    if (!state) return;
+    const pct = Math.min(100, Math.round((state.totalMins - state.remainMins) / state.totalMins * 100));
+    const deadlineIdx = allDates.indexOf(t.to);
+
+    html += `<div class="gantt-row"><div class="gantt-rn">
       <span style="color:${color}">${icon} ${esc(t.name)}</span>
-      <small>${SUBJECT_LABELS[t.subject]} · ${pct}%</small>
-    </div><div class="gantt-cells">`;
-    allDates.forEach(date=>{
-      const we=isWeekend(date),noStudy=!isStudyDay(date);
-      const items=dayPlan[date].filter(x=>x.taskId===t.id);
-      html+=`<div class="gantt-cell ${noStudy?'hc':we?'wec':''}">`;
-      if(items.length){
-        const mins=items.reduce((s,x)=>s+x.mins,0);
-        html+=`<div class="gantt-block" style="background:${light};color:${color};border:1px solid ${color}33" title="${esc(t.name)}: ${(mins/60).toFixed(1)}h">${(mins/60).toFixed(1)}h</div>`;
+      <small>${subjectLabel(t)} · ${pct}%</small>
+    </div><div class="gantt-cells" style="position:relative">`;
+
+    // Deadline marker
+    if (deadlineIdx >= 0) {
+      const dlLeft = deadlineIdx * 36 + 18;
+      html += `<div class="gantt-deadline-dot" style="left:${dlLeft}px"></div>`;
+    }
+
+    allDates.forEach((date, idx) => {
+      const we = isWeekend(date), noStudy = !isStudyDay(date);
+      const items = dayPlan[date].filter(x => x.taskId === t.id);
+      html += `<div class="gantt-cell ${noStudy ? 'hc' : we ? 'wec' : ''}" style="position:relative">`;
+      if (items.length) {
+        const mins = items.reduce((s, x) => s + x.mins, 0);
+        // 学习量强度分级
+        let blockCls = 'gantt-block';
+        if (mins > avgMins * 1.5) blockCls += ' gantt-block-intense';
+        else if (mins >= avgMins * 0.8) blockCls += ' gantt-block-medium';
+        else blockCls += ' gantt-block-light';
+        // 过去日期标记完成/未完成
+        const key = date + '_' + t.id;
+        const isDone = !!todayTasksDone[key];
+        if (date < today) {
+          blockCls += isDone ? ' gantt-block-done' : ' gantt-block-past';
+        }
+        const titleText = `${esc(t.name)}: ${(mins / 60).toFixed(1)}h` + (isDone ? ' ✓已标记完成' : '');
+        html += `<div class="${blockCls}" style="background:${light};color:${color};border:1px solid ${color}33" title="${titleText}">${(mins / 60).toFixed(1)}h</div>`;
       }
-      html+=`</div>`;
+      html += `</div>`;
     });
-    html+=`</div></div>`;
+    html += `</div></div>`;
   });
-  html+=`</div></div>`;
-  document.getElementById('mainBody').innerHTML=html;
+
+  // 图例
+  html += `</div></div><div class="gantt-legend">
+    <div class="gantt-legend-item"><div style="width:16px;height:10px;border-radius:2px;background:#534AB7"></div>学习量大</div>
+    <div class="gantt-legend-item"><div style="width:16px;height:10px;border-radius:2px;background:#7F77DD"></div>学习量中</div>
+    <div class="gantt-legend-item"><div style="width:16px;height:10px;border-radius:2px;background:#EEEDFE;border:1px solid #534AB733"></div>学习量小</div>
+    <div class="gantt-legend-item"><div style="width:12px;height:12px;border-radius:50%;background:#EF9F27"></div>截止日期</div>
+    <div class="gantt-legend-item"><div style="width:2px;height:14px;background:#E24B4A;border-radius:1px"></div>今天</div>
+    <div class="gantt-legend-item"><span style="font-size:11px;color:#1D9E75;font-weight:700">✓</span> 已完成</div>
+  </div></div>`;
+
+  document.getElementById('mainBody').innerHTML = html;
+}
+
+// ---- 进度图表 ----
+function renderChartView() {
+  if (!plan) { document.getElementById('mainBody').innerHTML = '<div class="empty-s"><div class="ei">📊</div><h3>还没有学习计划</h3><p>请先生成学习计划后查看进度图表</p></div>'; return; }
+  let html = '<div class="chart-row">';
+  html += buildBurndownChartHTML();
+  html += buildPieChartHTML();
+  html += '</div>';
+  html += buildBarChartHTML();
+  document.getElementById('mainBody').innerHTML = html;
+}
+
+function buildBurndownChartHTML() {
+  const cumulative = getCumulativePlanned();
+  const actual = getCumulativeActual();
+  if (!cumulative || !cumulative.length) return '<div class="chart-container"><div class="chart-title">📉 燃尽图</div><div style="text-align:center;padding:30px;color:#B4B2A9">暂无数据</div></div>';
+  
+  const dates = cumulative.map(d => d.date);
+  const totalPlanned = cumulative[cumulative.length - 1].total;
+  const plannedVals = cumulative.map(d => d.remaining);
+  const actualVals = actual.map(d => {
+    return Math.max(0, totalPlanned - d.actual);
+  });
+  
+  const W = 320, H = 230, padL = 48, padR = 16, padT = 24, padB = 44;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const maxVal = totalPlanned || 1;
+  
+  const xScale = (i) => padL + (i / Math.max(1, dates.length - 1)) * plotW;
+  const yScale = (v) => padT + plotH - (v / maxVal) * plotH;
+  
+  let svg = `<div class="chart-container"><div class="chart-title">📉 燃尽图（计划 vs 实际剩余）</div><svg class="chart-svg" viewBox="0 0 ${W} ${H}" style="width:100%;max-height:240px">`;
+  
+  // Grid lines
+  for (let i = 0; i <= 4; i++) {
+    const y = padT + (i / 4) * plotH;
+    const val = Math.round(maxVal * (1 - i / 4));
+    svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(0,0,0,0.06)" stroke-width="0.5"/><text x="${padL - 6}" y="${y + 3}" text-anchor="end" font-size="9" fill="#B4B2A9">${(val / 60).toFixed(0)}h</text>`;
+  }
+  
+  // Date labels (show every Nth)
+  const labelStep = Math.max(1, Math.floor(dates.length / 6));
+  dates.forEach((d, i) => {
+    if (i % labelStep === 0 || i === dates.length - 1) {
+      const parts = d.split('-');
+      svg += `<text x="${xScale(i).toFixed(1)}" y="${H - 4}" text-anchor="middle" font-size="9" fill="#888780">${parts[1]}/${parts[2]}</text>`;
+    }
+  });
+  
+  // Planned burn-down line (ideal remaining)
+  let pathD = plannedVals.map((v, i) => `${i === 0 ? 'M' : 'L'}${xScale(i).toFixed(1)},${yScale(v).toFixed(1)}`).join('');
+  svg += `<path d="${pathD}" fill="none" stroke="#534AB7" stroke-width="2" stroke-dasharray="6,3" opacity="0.7"/>`;
+  
+  // Actual remaining line
+  if (actualVals.some(v => v < totalPlanned)) {
+    pathD = actualVals.map((v, i) => `${i === 0 ? 'M' : 'L'}${xScale(i).toFixed(1)},${yScale(v).toFixed(1)}`).join('');
+    svg += `<path d="${pathD}" fill="none" stroke="#E24B4A" stroke-width="2.5"/>`;
+    // Dots on actual
+    actualVals.forEach((v, i) => {
+      if (i > 0 || actualVals[0] < totalPlanned) {
+        svg += `<circle cx="${xScale(i).toFixed(1)}" cy="${yScale(v).toFixed(1)}" r="3" fill="#E24B4A"/>`;
+      }
+    });
+  }
+  
+  // Today vertical marker
+  const today = getToday();
+  const todayIdx = dates.findIndex(d => d >= today);
+  if (todayIdx >= 0) {
+    const tx = xScale(todayIdx).toFixed(1);
+    svg += `<line x1="${tx}" y1="${padT}" x2="${tx}" y2="${padT + plotH}" stroke="#EF9F27" stroke-width="1" stroke-dasharray="3,3"/>`;
+    svg += `<text x="${tx}" y="${padT - 6}" text-anchor="middle" font-size="9" fill="#EF9F27" font-weight="500">今天</text>`;
+  }
+  
+  svg += '</svg>';
+  
+  svg += `<div class="chart-legend">
+    <div class="chart-legend-item"><div style="width:14px;height:0;border-top:2px dashed #534AB7;opacity:0.7"></div>计划剩余</div>
+    <div class="chart-legend-item"><div class="chart-legend-dot" style="background:#E24B4A"></div>实际剩余</div>
+    <div class="chart-legend-item"><div style="width:12px;height:0;border-top:1px dashed #EF9F27"></div>今天</div>
+  </div></div>`;
+  
+  return svg;
+}
+
+function buildPieChartHTML() {
+  if (!plan || !tasks.length) return '<div class="chart-container"><div class="chart-title">🍩 任务类型分布</div><div style="text-align:center;padding:30px;color:#B4B2A9">暂无数据</div></div>';
+  const { taskState } = plan;
+  const subjectMins = {};
+  const subjectClr = {};
+  let totalMins = 0;
+  tasks.forEach(t => {
+    const s = subjectLabel(t);
+    if (!subjectMins[s]) { subjectMins[s] = 0; subjectClr[s] = subjectColor(t); }
+    const m = (taskState[t.id] && taskState[t.id].totalMins) ? taskState[t.id].totalMins : 0;
+    subjectMins[s] += m;
+    totalMins += m;
+  });
+  if (totalMins === 0) return '<div class="chart-container"><div class="chart-title">🍩 任务类型分布</div><div style="text-align:center;padding:30px;color:#B4B2A9">暂无学习任务</div></div>';
+  
+  const subjects = Object.keys(subjectMins).sort((a, b) => subjectMins[b] - subjectMins[a]);
+  const colors = subjects.map(s => subjectClr[s] || '#B4B2A9');
+  const labels = subjects;
+  
+  const size = 150, cx = 75, cy = 75, r = 52, innerR = 28;
+  let startAngle = -Math.PI / 2;
+  
+  let svg = `<div class="chart-container"><div class="chart-title">🍩 任务类型分布</div><svg class="chart-svg" viewBox="0 0 ${size} 168" style="width:100%;max-height:200px">`;
+  
+  let legendHtml = '';
+  
+  subjects.forEach((s, i) => {
+    const pct = subjectMins[s] / totalMins;
+    if (pct < 0.001) return;
+    const angle = pct * 2 * Math.PI;
+    const endAngle = startAngle + angle;
+    
+    const x1 = cx + r * Math.cos(startAngle);
+    const y1 = cy + r * Math.sin(startAngle);
+    const x2 = cx + r * Math.cos(endAngle);
+    const y2 = cy + r * Math.sin(endAngle);
+    const x3 = cx + innerR * Math.cos(endAngle);
+    const y3 = cy + innerR * Math.sin(endAngle);
+    const x4 = cx + innerR * Math.cos(startAngle);
+    const y4 = cy + innerR * Math.sin(startAngle);
+    
+    const largeArc = angle > Math.PI ? 1 : 0;
+    const pathD = `M${x1.toFixed(1)},${y1.toFixed(1)} A${r},${r} 0 ${largeArc},1 ${x2.toFixed(1)},${y2.toFixed(1)} L${x3.toFixed(1)},${y3.toFixed(1)} A${innerR},${innerR} 0 ${largeArc},0 ${x4.toFixed(1)},${y4.toFixed(1)} Z`;
+    
+    svg += `<path d="${pathD}" fill="${colors[i]}" opacity="0.85" stroke="#fff" stroke-width="1"/>`;
+    
+    legendHtml += `<div class="chart-legend-item"><div class="chart-legend-dot" style="background:${colors[i]}"></div>${labels[i]} ${Math.round(pct * 100)}%</div>`;
+    
+    startAngle = endAngle;
+  });
+  
+  // Center label
+  svg += `<text x="${cx}" y="${cy - 6}" text-anchor="middle" font-size="15" font-weight="600" fill="#2c2c2a">${(totalMins / 60).toFixed(1)}h</text>`;
+  svg += `<text x="${cx}" y="${cy + 12}" text-anchor="middle" font-size="10" fill="#888780">总学时</text>`;
+  
+  svg += '</svg>';
+  svg += `<div class="chart-legend">${legendHtml}</div></div>`;
+  
+  return svg;
+}
+
+function buildBarChartHTML() {
+  if (!plan) return '';
+  const today = getToday();
+  const todayDate = new Date(today + 'T00:00:00');
+  const { dayPlan } = plan;
+  
+  // Last 7 calendar days
+  const days = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(todayDate);
+    d.setDate(d.getDate() - i);
+    days.push(fmtDate(d));
+  }
+  
+  const dayLabels = ['日','一','二','三','四','五','六'];
+  
+  let maxMins = 1;
+  days.forEach(d => {
+    const planned = (dayPlan[d] || []).reduce((a, x) => a + x.mins, 0);
+    const entry = checkinData[d];
+    const actual = (entry && entry.actualMins) ? entry.actualMins : 0;
+    maxMins = Math.max(maxMins, planned, actual);
+  });
+  
+  let html = `<div class="chart-container"><div class="chart-title">📊 近7日计划 vs 实际（分钟）</div><div class="bar-chart">`;
+  
+  days.forEach(d => {
+    const planned = (dayPlan[d] || []).reduce((a, x) => a + x.mins, 0);
+    const entry = checkinData[d];
+    const actual = (entry && entry.actualMins) ? entry.actualMins : 0;
+    const dd = new Date(d + 'T00:00:00');
+    const label = dayLabels[dd.getDay()];
+    const isToday = d === today;
+    
+    const plannedH = maxMins > 0 ? Math.max(2, (planned / maxMins) * 130) : 2;
+    const actualH = maxMins > 0 ? Math.max(2, (actual / maxMins) * 130) : 2;
+    
+    html += `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:40px">
+      <div style="display:flex;gap:4px;align-items:flex-end;height:140px">
+        <div style="width:15px;background:rgba(83,74,183,0.3);border-radius:3px 3px 0 0;height:${plannedH.toFixed(1)}px;position:relative" title="计划: ${planned}分钟">
+          ${planned > 0 ? `<div style="position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:9px;color:#534AB7;white-space:nowrap;font-weight:500;margin-bottom:1px">${planned}</div>` : ''}
+        </div>
+        <div style="width:15px;background:#1D9E75;border-radius:3px 3px 0 0;height:${actualH.toFixed(1)}px;position:relative" title="实际: ${actual}分钟">
+          ${actual > 0 ? `<div style="position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:9px;color:#1D9E75;white-space:nowrap;font-weight:500;margin-bottom:1px">${actual}</div>` : ''}
+        </div>
+      </div>
+      <div style="font-size:11px;color:${isToday ? '#534AB7' : '#888780'};font-weight:${isToday ? '600' : '400'}">${label}</div>
+    </div>`;
+  });
+  
+  html += `</div><div class="chart-legend" style="margin-top:12px">
+    <div class="chart-legend-item"><div class="chart-legend-dot" style="background:rgba(83,74,183,0.3)"></div>计划</div>
+    <div class="chart-legend-item"><div class="chart-legend-dot" style="background:#1D9E75"></div>实际</div>
+  </div></div>`;
+  
+  return html;
 }
 
 // ============================================================
@@ -1630,10 +3029,11 @@ function loadSample(){
   const today=new Date();
   const d=n=>{const t=new Date(today);t.setDate(today.getDate()+n);return fmtDate(t);};
   tasks=[
-    {id:1,name:'读完《深度学习》前5章',subject:'tech',unit:'page',total:300,startProgress:0,remaining:300,from:d(0),to:d(20),priority:'high',note:'B站配套课程同步'},
-    {id:2,name:'学完Python数据分析课程',subject:'tech',unit:'video',total:50,startProgress:10,remaining:40,from:d(0),to:d(25),priority:'high',note:'每节课做练习'},
-    {id:3,name:'背完四级高频词汇',subject:'lang',unit:'page',total:120,startProgress:0,remaining:120,from:d(0),to:d(30),priority:'medium',note:'每天早上背单词'},
-    {id:4,name:'精读《原则》',subject:'biz',unit:'chapter',total:25,startProgress:5,remaining:20,from:d(5),to:d(30),priority:'low',note:'睡前阅读'},
+    {id:1,name:'读完《深度学习》前5章',subject:'textbook',unit:'page',total:300,startProgress:0,remaining:300,from:d(0),to:d(20),priority:'high',note:'B站配套课程同步'},
+    {id:2,name:'学完Python数据分析课程',subject:'video',unit:'video',total:50,startProgress:10,remaining:40,from:d(0),to:d(25),priority:'high',note:'每节课做练习'},
+    {id:3,name:'背完四级高频词汇',subject:'memorize',unit:'page',total:120,startProgress:0,remaining:120,from:d(0),to:d(30),priority:'medium',note:'每天早上背单词'},
+    {id:4,name:'精读《原则》',subject:'textbook',unit:'chapter',total:25,startProgress:5,remaining:20,from:d(5),to:d(30),priority:'low',note:'睡前阅读'},
+    {id:5,name:'高数课后习题',subject:'exercise',unit:'problem',total:200,startProgress:30,remaining:170,from:d(0),to:d(15),priority:'high',note:'每周三次练习'},
   ];
   document.getElementById('sPlanFrom').value=d(0);
   document.getElementById('sPlanTo').value=d(30);
@@ -1655,15 +3055,20 @@ function doCheckin() {
   const today = getToday();
   const now = new Date();
   const timeStr = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+  const doneCount = getTodayDoneCount();
+  const totalCount = plan ? (plan.dayPlan[today] || []).length : 0;
   checkinData[today] = {
     checked: true,
     time: timeStr,
     actualMins: todayActualMins,
-    date: today
+    date: today,
+    doneTaskCount: doneCount,
+    totalTaskCount: totalCount,
   };
   saveCheckins();
   renderCheckinPanel();
-  toast('打卡成功！今日学习 ' + todayActualMins + ' 分钟 🌟');
+  const taskNote = totalCount > 0 ? ` · ${doneCount}/${totalCount}项任务完成` : '';
+  toast('打卡成功！今日学习 ' + todayActualMins + ' 分钟' + taskNote + ' 🌟');
 }
 
 function undoCheckin() {
@@ -1760,9 +3165,12 @@ function renderCheckinPanel() {
       const entry = checkinData[ds];
       const dd = new Date(ds + 'T00:00:00');
       const label = `${dd.getMonth()+1}月${dd.getDate()}日(${DAY_NAMES[dd.getDay()]})`;
+      const taskInfo = entry.totalTaskCount > 0
+        ? `<span style="font-size:10px;color:#1D9E75;margin-left:4px">${entry.doneTaskCount||0}/${entry.totalTaskCount}项</span>`
+        : '';
       logHtml += `<div class="cl-item">
         <div class="cl-dot" style="background:#1D9E75"></div>
-        <div class="cl-date">${label}</div>
+        <div class="cl-date">${label}${taskInfo}</div>
         <div class="cl-time">${entry.time || ''}</div>
         <div class="cl-amount">${entry.actualMins || 0}分钟</div>
       </div>`;
@@ -1773,11 +3181,30 @@ function renderCheckinPanel() {
   const btnClass = todayInfo ? 'checkin-btn checked' : 'checkin-btn';
   const undoBtn = todayInfo ? `<button class="btn-ghost" style="width:100%;margin-top:6px;font-size:12px" onclick="undoCheckin()">撤销打卡</button>` : '';
 
+  // 今日任务完成情况
+  const todayDoneCount = getTodayDoneCount();
+  const todayTotalItems = plan ? (plan.dayPlan[today] || []).length : 0;
+  let taskProgressHtml = '';
+  if (todayTotalItems > 0) {
+    const taskPct = Math.round(todayDoneCount / todayTotalItems * 100);
+    taskProgressHtml = `<div style="background:rgba(255,255,255,0.15);border-radius:10px;padding:10px 13px;margin-bottom:12px">
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:rgba(255,255,255,0.9);margin-bottom:6px">
+        <span>今日任务完成</span>
+        <span style="font-weight:500">${todayDoneCount}/${todayTotalItems} 项</span>
+      </div>
+      <div style="height:5px;background:rgba(255,255,255,0.2);border-radius:5px;overflow:hidden">
+        <div style="height:100%;width:${taskPct}%;background:#fff;border-radius:5px;transition:width 0.4s"></div>
+      </div>
+      ${todayDoneCount < todayTotalItems ? `<div style="font-size:11px;color:rgba(255,255,255,0.65);margin-top:5px">还有 ${todayTotalItems - todayDoneCount} 项未完成，切换到「今日」视图跟进</div>` : '<div style="font-size:11px;color:rgba(255,255,255,0.85);margin-top:5px">🎊 全部任务已完成！</div>'}
+    </div>`;
+  }
+
   document.getElementById('checkinPanel').innerHTML = `
     <div class="checkin-hero">
       <div class="ch-streak">🔥 ${streak}</div>
       <div class="ch-streak-label">连续打卡天数</div>
       <div class="ch-streak-sub">${todayInfo ? '今日已完成学习打卡！' : '今日还没打卡哦～'}</div>
+      ${taskProgressHtml}
     </div>
     <button class="${btnClass}" onclick="${todayInfo ? '' : 'doCheckin()'}">${btnLabel}</button>
     ${undoBtn}
@@ -1813,6 +3240,15 @@ function toast(msg){
   el.textContent=msg;el.classList.add('show');
   clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),2400);
 }
+
+// ---- 自动保存 & 恢复 ----
+window.addEventListener('beforeunload', () => { saveAppState(); });
+
+(function init() {
+  loadAppState();
+  if (tasks.length > 0) renderTaskList();
+  renderCheckinPanel();
+})();
 </script>
 </body>
 </html>
